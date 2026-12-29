@@ -403,16 +403,16 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>P0</td>
 <td>Feature Availability</td>
-<td>未配置的 GA 功能由 Default Availability Policy 決定</td>
+<td>適用政策的未配置 GA 功能由 Default Availability Policy 決定；部分政策除外</td>
 <td>Approved Features Only</td>
 <td><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability">Default Availability</a></td>
 </tr>
 <tr class="odd">
 <td>P0</td>
 <td>Model Availability</td>
-<td>未配置的 GA 模型由 Default Availability Policy 決定</td>
+<td>適用政策且標示 <code>Delegate to Default Policy</code> 的模型遵循 Default Availability Policy；部分模型除外</td>
 <td>Approved Models Only</td>
-<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models">Model Availability</a></td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy">Default Availability</a></td>
 </tr>
 <tr class="even">
 <td>P0</td>
@@ -455,6 +455,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>兩項關鍵預設政策：</strong> <code>Default policy for new features and clients</code> 與 <code>Default availability for released models</code>。建議受管制企業對未核准 GA 功能與模型採功能 <code>Disabled everywhere</code>、模型 <code>Disabled</code>，再逐項核准。這是建議值，<strong>不是官方出廠預設值</strong>。<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability">官方說明</a></p>
+<p>功能政策不涵蓋所有政策，例如 CLI 與 VS Code 的 <code>Store local sessions in the Cloud</code>。模型政策亦有例外：部分 Open Weight 模型及不受 GitHub 資料保留協議涵蓋的模型，不論預設政策為何均預設停用；請確認<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy">官方例外清單</a>。</p>
 </div>
 </div>
 </section>
@@ -481,9 +482,9 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>P0</td>
 <td>MCP Allowlist</td>
-<td>省略 <code>allowedMcpServers</code> 時允許所有 Servers，但仍受 Deny Rules 約束</td>
+<td>省略 <code>allowedMcpServers</code> 時不設 Allowlist 限制；Deny Rules 與內建預設 Servers 的例外見下方說明</td>
 <td>Explicit Allowlist</td>
-<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#evaluation-rules">MCP Allowlist</a></td>
 </tr>
 <tr class="odd">
 <td>P0</td>
@@ -583,7 +584,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>以上是<strong>策略</strong>，不是可直接貼入的 JSON。請以 <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings Schema</a> 的實際 Key、型別與 Client 支援矩陣建立設定檔。</p>
+<p>以上是<strong>策略</strong>，不是可直接貼入的 JSON。請以 <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings Schema</a> 的實際 Key、型別與 Client 支援矩陣建立設定檔。<code>permissions.ask</code> 不適用於 Copilot in the cloud 的 GitHub Actions 執行環境；Repository MCP 工具亦可能由 Agent 自主呼叫，不能假設所有環境都會要求人工核准。<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP</a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -594,7 +595,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>MCP 不只一層：</strong> Enterprise MCP Policy 預設 Disabled，但 GitHub 文件亦指出 Repository 層級 Copilot Cloud Agent / Code Review 的 GitHub MCP Server 與 Playwright MCP Server 預設啟用。兩者適用範圍不同，應分別檢查。另需注意 Managed Settings MCP Allowlist 不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。<a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP Policy</a> · <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP</a></p>
+<p><strong>MCP 不只一層：</strong> GitHub 文件指出 <code>MCP servers in Copilot</code> 政策預設 Disabled，Repository 的 Copilot Cloud Agent / Code Review 則預設配置 GitHub 與 Playwright MCP Servers。預設配置不代表一定可執行：<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#prerequisites">Allowlist 文件</a>指出執行 MCP Servers 須先啟用 MCP 政策，實際狀態也應檢查適用的預設可用性政策。</p>
+<p>依 <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#evaluation-rules">Allowlist 評估順序</a>，內建預設 Servers 優先允許，再評估其他 Servers 的 Denylist 與 Allowlist；因此不可假設 Denylist 能封鎖內建預設 Servers。<code>allowedMcpServers</code> 和 <code>deniedMcpServers</code> 也不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。<a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP Policy</a> · <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP</a></p>
 </div>
 </div>
 </section>
@@ -742,14 +744,14 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>P0</td>
 <td>Stop Usage at Limit</td>
-<td>未確認統一預設值</td>
+<td>Enterprise、Organization、Cost Center Spending Limits 預設關閉</td>
 <td>Enabled</td>
-<td><a href="https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls">Budget Setup</a></td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets#how-billing-flows-through-budgets">Budgets</a></td>
 </tr>
 <tr class="odd">
 <td>P0</td>
 <td>Per-user Budgets</td>
-<td>未確認統一預設金額</td>
+<td>未確認統一預設金額；達限一律強制停止</td>
 <td>Configured</td>
 <td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets">Budgets</a></td>
 </tr>
@@ -793,7 +795,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>GitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；<strong>AI Credits Paid Usage Policy 預設 Enabled</strong>。建議設定 Universal User-level Budget、Enterprise Spending Limit，並啟用 <code>Stop usage when budget limit is reached</code>。<a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">計費</a> · <a href="https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls">預算設定</a></p>
+<p>GitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；<strong>AI Credits Paid Usage Policy 預設 Enabled</strong>。建議設定 Universal User-level Budget、Enterprise Spending Limit，並在適用的 Spending Limits 啟用 <code>Stop usage when budget limit is reached</code>；User-level Budget 一律強制停止，沒有此選項。<a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">計費</a> · <a href="https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls">預算設定</a></p>
 </div>
 </div>
 </section>
@@ -820,17 +822,17 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>MCP Allowlist</td>
-<td>省略時不限制 Allowlist，仍受 Denylist 約束</td>
+<td>省略時不限制 Allowlist；內建預設 Servers 優先允許，其他 Servers 仍受 Denylist 約束</td>
 <td>Explicit Allowlist</td>
 </tr>
 <tr class="odd">
 <td>GA Feature Availability</td>
-<td>由 Default Availability Policy 決定</td>
+<td>適用政策的未配置功能由 Default Availability Policy 決定；部分政策除外</td>
 <td>未核准功能預設關閉</td>
 </tr>
 <tr class="even">
 <td>GA Model Availability</td>
-<td>由 Default Availability Policy 決定</td>
+<td>適用政策的模型由 Default Availability Policy 決定；部分模型除外</td>
 <td>未核准模型預設關閉</td>
 </tr>
 <tr class="odd">
@@ -844,16 +846,21 @@ ul.task-list li input[type="checkbox"] {
 <td>設定預算與費用限制</td>
 </tr>
 <tr class="odd">
+<td>Stop Usage at Limit</td>
+<td>Spending Limits 預設關閉；User-level Budgets 一律強制停止</td>
+<td>在適用的 Spending Limits 啟用</td>
+</tr>
+<tr class="even">
 <td>Content Exclusion</td>
 <td>需建立排除規則</td>
 <td>排除敏感內容並搭配權限控制</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Public Code Matching</td>
 <td>未確認統一企業預設</td>
 <td>明確設定 Block</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Permission Bypass</td>
 <td>未確認跨 Client 統一預設</td>
 <td>明確禁止不受限制模式</td>
