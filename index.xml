@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>GitHub Copilot Enterprise 管理建議設定</title>
+<link>https://your-website-url.example.com/</link>
+<atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
+<description>GitHub Copilot </description>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Mon, 28 Dec 2026 16:00:00 GMT</lastBuildDate>
+<item>
+  <title>GitHub Copilot Enterprise 管理者治理設定檢查清單</title>
+  <link>https://your-website-url.example.com/posts/updates/2026_12/github-copilot-governance..html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+重要
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>本文件適用於 GitHub Copilot Business / Enterprise，整理截至 2026-12-29 查閱的 GitHub 官方文件。<strong>官方預設行為</strong>與<strong>企業建議值</strong>必須分開理解。若官方未明確記載跨方案、跨 Client 的統一預設值，標示為「未確認」，不應推定為 Enabled 或 Disabled。設定可能依方案、政策繼承、Client 版本及 Preview 狀態而異。</p>
+</div>
+</div>
+<section id="判讀方式" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="判讀方式"><span class="header-section-number">1</span> 判讀方式</h2>
+<ul>
+<li><strong>P0</strong>：正式導入或啟用相關功能前優先檢查。</li>
+<li><strong>P1</strong>：納入定期治理與稽核。</li>
+<li><strong>Unconfigured</strong>：未明確配置，可能受上層或 Default Availability Policy 影響。</li>
+<li><strong>Inherited</strong>：由 Enterprise / Organization 政策決定。</li>
+<li><strong>N/A</strong>：管理流程或治理要求，並非單一開關。</li>
+<li><strong>未確認</strong>：引用的官方文件未提供可確認的統一預設值。</li>
+</ul>
+</section>
+<section id="enterprise-organization-policies" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="enterprise-organization-policies"><span class="header-section-number">2</span> Enterprise / Organization Policies</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>優先級</th>
+<th>設定項目</th>
+<th>官方預設值／行為</th>
+<th>建議值</th>
+<th>官方文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>Enterprise Copilot Policies</td>
+<td>依個別 Policy 決定</td>
+<td>Enterprise Controlled</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/policies">Policies</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Organization Copilot Policies</td>
+<td>Inherited／依委派政策決定</td>
+<td>Selected Delegation</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies">Organization Policies</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Policy Inheritance</td>
+<td>Enterprise 政策優先，衝突處理有例外</td>
+<td>Enterprise Baseline</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/policies">Policy Behavior</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Feature Availability</td>
+<td>未配置的 GA 功能由 Default Availability Policy 決定</td>
+<td>Approved Features Only</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability">Default Availability</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Model Availability</td>
+<td>未配置的 GA 模型由 Default Availability Policy 決定</td>
+<td>Approved Models Only</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models">Model Availability</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Preview Features</td>
+<td>不受 GA Default Availability Policy 控制</td>
+<td>Disabled by Default；試點例外</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability">Default Availability</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Enterprise Teams</td>
+<td>預設採 Organization-based Model Management</td>
+<td>Enabled if Needed</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models">Model Availability</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Copilot CLI</td>
+<td>依 Feature Policy 決定</td>
+<td>Approved Users Only</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/policies">Policies</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Copilot Cloud Agent</td>
+<td>依 Enterprise／Organization／Repository 政策決定</td>
+<td>Selected Repositories</td>
+<td><a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails">Cloud Agent Guardrails</a></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+註釋
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>兩項關鍵預設政策：</strong> <code>Default policy for new features and clients</code> 與 <code>Default availability for released models</code>。建議受管制企業對未核准 GA 功能與模型採功能 <code>Disabled everywhere</code>、模型 <code>Disabled</code>，再逐項核准。這是建議值，<strong>不是官方出廠預設值</strong>。<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability">官方說明</a></p>
+</div>
+</div>
+</section>
+<section id="agents-mcp-extensions" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="agents-mcp-extensions"><span class="header-section-number">3</span> Agents / MCP / Extensions</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>優先級</th>
+<th>設定項目</th>
+<th>官方預設值／行為</th>
+<th>建議值</th>
+<th>官方文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>MCP servers in Copilot Policy</td>
+<td><strong>Disabled by default</strong></td>
+<td>Enabled with Approved Servers</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>MCP Allowlist</td>
+<td>省略 <code>allowedMcpServers</code> 時允許所有 Servers，但仍受 Deny Rules 約束</td>
+<td>Explicit Allowlist</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>MCP Denylist</td>
+<td>未確認統一預設清單</td>
+<td>Block Known Risks</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist">MCP Allowlist</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Agent Tool Permissions</td>
+<td>依 Client／Permission Mode 決定</td>
+<td>Least Privilege</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Permission Bypass</td>
+<td>未確認跨 Client 統一預設值</td>
+<td>Disabled</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Custom Agents</td>
+<td>依功能與政策決定</td>
+<td>Approved Agents Only</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/governance-controls">Governance</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Agent Skills</td>
+<td>未確認統一預設值</td>
+<td>Reviewed Skills</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/governance-controls">Governance</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Plugins / Marketplaces</td>
+<td>依 Plugin Policies 與 Managed Settings 決定</td>
+<td>Approved Sources Only</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Managed Settings JSON</td>
+<td>需由管理者部署與維護</td>
+<td>Centrally Managed</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Sandbox Policies</td>
+<td>依 Client 與版本決定</td>
+<td>Enabled / Restricted</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+</tbody>
+</table>
+<section id="建議檢查的-managed-settings-keys" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="建議檢查的-managed-settings-keys"><span class="header-section-number">3.1</span> 建議檢查的 Managed Settings Keys</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>建議策略</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>allowedMcpServers</code></td>
+<td>明確列出核准的 MCP Servers</td>
+</tr>
+<tr class="even">
+<td><code>deniedMcpServers</code></td>
+<td>封鎖已知高風險 Servers</td>
+</tr>
+<tr class="odd">
+<td><code>enabledPlugins</code></td>
+<td>僅啟用核准 Plugins</td>
+</tr>
+<tr class="even">
+<td><code>strictKnownMarketplaces</code></td>
+<td>限制 Marketplace 來源</td>
+</tr>
+<tr class="odd">
+<td>Bypass Permissions Mode 相關控制</td>
+<td>禁止不受限制的工具核准繞過</td>
+</tr>
+<tr class="even">
+<td><code>permissions.ask</code></td>
+<td>敏感操作要求人工核准</td>
+</tr>
+<tr class="odd">
+<td><code>sandbox</code></td>
+<td>設定最低檔案系統、網路及執行限制</td>
+</tr>
+</tbody>
+</table>
+<p>以上是<strong>策略</strong>，不是可直接貼入的 JSON。請以 <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings Schema</a> 的實際 Key、型別與 Client 支援矩陣建立設定檔。</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+警告
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>MCP 不只一層：</strong> Enterprise MCP Policy 預設 Disabled，但 GitHub 文件亦指出 Repository 層級 Copilot Cloud Agent / Code Review 的 GitHub MCP Server 與 Playwright MCP Server 預設啟用。兩者適用範圍不同，應分別檢查。另需注意 Managed Settings MCP Allowlist 不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。<a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP Policy</a> · <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP</a></p>
+</div>
+</div>
+</section>
+</section>
+<section id="security-privacy-content-governance" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="security-privacy-content-governance"><span class="header-section-number">4</span> Security / Privacy / Content Governance</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>優先級</th>
+<th>設定項目</th>
+<th>官方預設值／行為</th>
+<th>建議值</th>
+<th>官方文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>Content Exclusion</td>
+<td>需設定排除規則；未確認全域預設清單</td>
+<td>Exclude Sensitive Content</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot">Configure Exclusion</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Public Code Matching</td>
+<td>未確認 Business／Enterprise 統一預設值</td>
+<td>Block</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies">Organization Policies</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Data Privacy</td>
+<td>N/A；依方案與相關政策</td>
+<td>Enterprise-approved Policy</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/governance-controls">Governance</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Repository Access</td>
+<td>依 Agent／Repository 政策決定</td>
+<td>Least Privilege</td>
+<td><a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails">Cloud Agent Guardrails</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Agent Permissions</td>
+<td>依 Client／Agent 執行環境決定</td>
+<td>Restricted</td>
+<td><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Network Restrictions</td>
+<td>依企業網路環境決定</td>
+<td>Corporate Network Policy</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/governance-controls">Governance</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Audit Logs</td>
+<td>提供 Audit Log，非單一開關</td>
+<td>Regular Review</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs">Review Audit Logs</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Third-party MCP Security</td>
+<td>依 MCP Policies／Server Configuration 決定</td>
+<td>Approved / Restricted</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/enterprise/mcp-management">MCP Management</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Code Review Policies</td>
+<td>依 Repository Rulesets 決定</td>
+<td>Required Review Controls</td>
+<td><a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails">Cloud Agent Guardrails</a></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+重要
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Content Exclusion 不等於存取控制。</strong> GitHub 說明它不是檔案系統安全邊界，第三方 MCP Server 也不一定遵守排除規則。應搭配 Repository Permissions、Secrets Management、Agent Permissions 與 Branch Rulesets。<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion">官方限制</a></p>
+</div>
+</div>
+</section>
+<section id="licensing-ai-usage-budget-controls" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="licensing-ai-usage-budget-controls"><span class="header-section-number">5</span> Licensing / AI Usage / Budget Controls</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>優先級</th>
+<th>設定項目</th>
+<th>官方預設值／行為</th>
+<th>建議值</th>
+<th>官方文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0</td>
+<td>Copilot Licensing</td>
+<td>依購買方案決定</td>
+<td>Approved Plan</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">Billing</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Seat Assignment</td>
+<td>依授權配置決定</td>
+<td>Active Users Only</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending">Company Spending</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>AI Credits Usage</td>
+<td>依實際 Token／模型使用計算</td>
+<td>Monitored</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">Billing</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>AI Credits Paid Usage Policy</td>
+<td><strong>Enabled by default</strong></td>
+<td>Enabled with Spending Limits</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">Billing</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Spending Limits</td>
+<td>未確認統一預設金額</td>
+<td>Configured</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets">Budgets</a></td>
+</tr>
+<tr class="even">
+<td>P0</td>
+<td>Stop Usage at Limit</td>
+<td>未確認統一預設值</td>
+<td>Enabled</td>
+<td><a href="https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls">Budget Setup</a></td>
+</tr>
+<tr class="odd">
+<td>P0</td>
+<td>Per-user Budgets</td>
+<td>未確認統一預設金額</td>
+<td>Configured</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets">Budgets</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Usage Reports</td>
+<td>提供報表，非單一開關</td>
+<td>Weekly Review</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending">Company Spending</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Model Cost</td>
+<td>依模型與 Token Usage 計算</td>
+<td>Approved Model Policy</td>
+<td><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">Billing</a></td>
+</tr>
+<tr class="even">
+<td>P1</td>
+<td>Cost Centers</td>
+<td>依企業配置決定</td>
+<td>Configure if Applicable</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending">Company Spending</a></td>
+</tr>
+<tr class="odd">
+<td>P1</td>
+<td>Billing Alerts</td>
+<td>未確認統一預設值</td>
+<td>Enabled</td>
+<td><a href="https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending">Company Spending</a></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+提示
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>GitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；<strong>AI Credits Paid Usage Policy 預設 Enabled</strong>。建議設定 Universal User-level Budget、Enterprise Spending Limit，並啟用 <code>Stop usage when budget limit is reached</code>。<a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">計費</a> · <a href="https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls">預算設定</a></p>
+</div>
+</div>
+</section>
+<section id="管理者最需注意的預設行為" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="管理者最需注意的預設行為"><span class="header-section-number">6</span> 管理者最需注意的預設行為</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>官方行為</th>
+<th>管理建議</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MCP Servers in Copilot</td>
+<td>Disabled by default</td>
+<td>經核准後啟用，搭配 Allowlist</td>
+</tr>
+<tr class="even">
+<td>MCP Allowlist</td>
+<td>省略時不限制 Allowlist，仍受 Denylist 約束</td>
+<td>Explicit Allowlist</td>
+</tr>
+<tr class="odd">
+<td>GA Feature Availability</td>
+<td>由 Default Availability Policy 決定</td>
+<td>未核准功能預設關閉</td>
+</tr>
+<tr class="even">
+<td>GA Model Availability</td>
+<td>由 Default Availability Policy 決定</td>
+<td>未核准模型預設關閉</td>
+</tr>
+<tr class="odd">
+<td>Enterprise Teams Model Management</td>
+<td>預設 Organization-based</td>
+<td>視需求採用 Enterprise Teams</td>
+</tr>
+<tr class="even">
+<td>AI Credits Paid Usage</td>
+<td>Enabled by default</td>
+<td>設定預算與費用限制</td>
+</tr>
+<tr class="odd">
+<td>Content Exclusion</td>
+<td>需建立排除規則</td>
+<td>排除敏感內容並搭配權限控制</td>
+</tr>
+<tr class="even">
+<td>Public Code Matching</td>
+<td>未確認統一企業預設</td>
+<td>明確設定 Block</td>
+</tr>
+<tr class="odd">
+<td>Permission Bypass</td>
+<td>未確認跨 Client 統一預設</td>
+<td>明確禁止不受限制模式</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="定期稽核清單" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="定期稽核清單"><span class="header-section-number">7</span> 定期稽核清單</h2>
+<p>以下頻率為<strong>企業治理建議</strong>，非 GitHub 官方強制規定。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>設定項目</th>
+<th>建議值</th>
+<th>建議頻率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Enterprise Policies</td>
+<td>Enterprise Controlled</td>
+<td>每月</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Organization Delegation</td>
+<td>Selected Delegation</td>
+<td>每月</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>AI Model Availability</td>
+<td>Approved Models Only</td>
+<td>模型更新時</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Preview Features</td>
+<td>Disabled by Default</td>
+<td>功能更新時</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>MCP Allowlist</td>
+<td>Explicit Allowlist</td>
+<td>MCP 變更時</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>MCP Denylist</td>
+<td>Block Known Risks</td>
+<td>MCP 變更時</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Agent Permission Bypass</td>
+<td>Disabled</td>
+<td>每月</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Managed Settings</td>
+<td>Centrally Managed</td>
+<td>設定變更時</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Content Exclusion</td>
+<td>Exclude Sensitive Content</td>
+<td>每月</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Public Code Matching</td>
+<td>Block</td>
+<td>每季</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Repository Access</td>
+<td>Least Privilege</td>
+<td>每月</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Audit Logs</td>
+<td>Regular Review</td>
+<td>每週</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Copilot Seat Assignment</td>
+<td>Active Users Only</td>
+<td>每月</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>AI Credits Usage</td>
+<td>Monitored</td>
+<td>每週</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Per-user Budget</td>
+<td>Configured</td>
+<td>每月</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Spending Limits</td>
+<td>Configured</td>
+<td>每月</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Stop Usage at Limit</td>
+<td>Enabled</td>
+<td>每月</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="結論" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="結論"><span class="header-section-number">8</span> 結論</h2>
+<p>企業治理應同時檢查 <strong>Enterprise、Organization、Repository、Client、Managed Settings 與 Billing</strong>，而非只比較 Enabled / Disabled。優先確認 MCP、預設功能與模型政策、Agent Permissions、Content Exclusion，以及 AI Credits Paid Usage 和預算控制。</p>
+</section>
+<section id="官方參考入口" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="官方參考入口"><span class="header-section-number">9</span> 官方參考入口</h2>
+<ul>
+<li><a href="https://docs.github.com/en/copilot/concepts/enterprise/policies">GitHub Copilot Enterprise Policies</a></li>
+<li><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability">Default Availability of Features and Models</a></li>
+<li><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Enterprise Managed Settings Reference</a></li>
+<li><a href="https://docs.github.com/en/copilot/concepts/enterprise/governance-controls">Governance Controls</a></li>
+<li><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">Billing and Usage</a></li>
+<li><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets">Budgets</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>GHE</category>
+  <category>GHCP</category>
+  <guid>https://your-website-url.example.com/posts/updates/2026_12/github-copilot-governance..html</guid>
+  <pubDate>Mon, 28 Dec 2026 16:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
