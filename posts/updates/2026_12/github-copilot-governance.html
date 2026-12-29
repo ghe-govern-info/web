@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-407c413bd0a3f8371ff2cefeebb2aa62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-534d859e87652fd348acaabaae330bf8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-407c413bd0a3f8371ff2cefeebb2aa62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dc025ea0a8c7a59c5f6b5148257868c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-4533f0fe5d6627bc86175b22f0bb5ed5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-dc025ea0a8c7a59c5f6b5148257868c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -418,14 +418,14 @@ ul.task-list li input[type="checkbox"] {
 <td>Feature Availability</td>
 <td><strong>條件式預設</strong>：若未調整全域預設政策，符合條件且未個別設定的 GA 功能預設啟用</td>
 <td>Approved Features Only</td>
-<td style="text-align: left;"><a href="https://github.com/orgs/community/discussions/208757">推出公告</a>、<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#default-availability-of-features">適用範圍</a></td>
+<td style="text-align: left;"><a href="https://github.com/orgs/community/discussions/208757">推出公告</a>、<br><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#default-availability-of-features">適用範圍</a></td>
 </tr>
 <tr class="odd">
 <td>P0</td>
 <td>AI Model Availability</td>
 <td><strong>官方預設</strong>：模型預設政策為 <code>Enabled</code>。<code>Delegate to Default Policy</code> 會跟隨，<code>Unconfigured</code> 不會</td>
 <td>Approved Models Only</td>
-<td style="text-align: left;"><a href="https://github.blog/changelog/2026-08-26-global-model-policy-generally-available/">模型公告</a>、<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#policy-states-for-models">模型狀態</a></td>
+<td style="text-align: left;"><a href="https://github.blog/changelog/2026-08-26-global-model-policy-generally-available/">模型公告</a>、<br><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#policy-states-for-models">模型狀態</a></td>
 </tr>
 <tr class="even">
 <td>P0</td>
@@ -479,7 +479,17 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="agents-mcp-extensions" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="agents-mcp-extensions"><span class="header-section-number">4</span> Agents / MCP / Extensions</h2>
+<!-- Column widths come from the separator dashes (9/18/35/22/16 = 100). HTML ignores them for tables containing links
+     (Quarto's tbl-colwidths: auto), so the wrapper div applies them to the HTML page as well. -->
+<div data-tbl-colwidths="true">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 18%">
+<col style="width: 35%">
+<col style="width: 22%">
+<col style="width: 16%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>優先級</th>
@@ -495,12 +505,12 @@ ul.task-list li input[type="checkbox"] {
 <td>MCP servers in Copilot Policy</td>
 <td><strong>條件式預設</strong>：MCP 文件記載預設停用，但未配置時適用 GA 功能預設政策，可能自動啟用</td>
 <td>Enabled with Approved Servers</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP</a>、<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#what-counts-as-a-feature">GA 政策</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP</a>、<br><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#what-counts-as-a-feature">GA 政策</a></td>
 </tr>
 <tr class="even">
 <td>P0</td>
 <td>MCP Allowlist</td>
-<td><strong>條件式預設</strong>：省略 <code>allowedMcpServers</code> 時，此層不限制來源；空陣列則只允許內建預設 Servers。</td>
+<td><strong>條件式預設</strong>：省略 <code>allowed<wbr>Mcp<wbr>Servers</code> 時，此層不限制來源；空陣列則只允許內建預設 Servers。</td>
 <td>Explicit Allowlist</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#allowedmcpservers">Allowlist</a></td>
 </tr>
@@ -509,12 +519,12 @@ ul.task-list li input[type="checkbox"] {
 <td>Agent Tool Permissions</td>
 <td><strong>條件式預設</strong>：Cloud Sandbox 預設採互動模式與輔助核准；其他環境依 Client、權限模式與受管規則決定</td>
 <td>Least Privilege</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-permissions-for-tool-calls">雲端核准</a>、<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#permissions">權限規則</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-permissions-for-tool-calls">雲端核准</a>、<br><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#permissions">權限規則</a></td>
 </tr>
 <tr class="even">
 <td>P0</td>
 <td>Agent Permission Bypass</td>
-<td><strong>未確認</strong>：跨 Client 的初始設定不明。企業未禁止時，Cloud Sandbox 使用者可切換至 <code>allow-all</code>，但預設不是此模式</td>
+<td><strong>未確認</strong>：跨 Client 的初始設定不明。企業未禁止時，Cloud Sandbox 使用者可切換至 <code>allow-<wbr>all</code>，但預設不是此模式</td>
 <td>Disabled</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-permissions-for-tool-calls">雲端核准</a></td>
 </tr>
@@ -557,25 +567,26 @@ ul.task-list li input[type="checkbox"] {
 <td>P1</td>
 <td>Agent Skills</td>
 <td><strong>官方行為</strong>：支援的 Client 可依任務相關性載入可用的 Agent Skills</td>
-<td>Reviewed Skills；可用 <code>strictPluginOnlyCustomization</code> 限制 Skills 來源</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills">Agent Skills</a>、<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization">來源限制</a></td>
+<td>Reviewed Skills；可用 <code>strict<wbr>Plugin<wbr>Only<wbr>Customization</code> 限制 Skills 來源</td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills">Agent Skills</a>、<br><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization">來源限制</a></td>
 </tr>
 <tr class="odd">
 <td>P2</td>
 <td>MCP Registry URL / Registry Access Policy <strong>(Public Preview)</strong></td>
-<td><strong>未確認</strong>：需自行設定 Registry URL；<code>Allow all</code> 與 <code>Registry only</code> 是可選值，未確認統一初始選項</td>
+<td><strong>未確認</strong>：需自行設定 Registry URL；<code>Allow all</code> 與 <code>Registry only</code> 是可選值，無預設的初始選項</td>
 <td>優先使用 Managed Settings Allowlist；新部署僅限核准試點，既有部署應評估遷移</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry">Registry Access</a></td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>上述 P1 項目指既有清單的維護。若需用 Denylist 排除 Allowlist 涵蓋的高風險 Server，或新增的 Custom Agent／Skill 可執行命令或存取敏感資料，應在 GitHub Copilot 開放給使用者前按 <strong>P0</strong> 原則審查確認。</p>
 <section id="建議檢查的-managed-settings-keys" class="level3" data-number="4.1">
 <h3 data-number="4.1" class="anchored" data-anchor-id="建議檢查的-managed-settings-keys"><span class="header-section-number">4.1</span> 建議檢查的 Managed Settings Keys</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 57%">
-<col style="width: 42%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -585,31 +596,31 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>allowedMcpServers</code></td>
+<td><code>allowed<wbr>Mcp<wbr>Servers</code></td>
 <td>明確列出核准的 MCP Servers</td>
 </tr>
 <tr class="even">
-<td><code>deniedMcpServers</code></td>
+<td><code>denied<wbr>Mcp<wbr>Servers</code></td>
 <td>封鎖已知高風險 Servers</td>
 </tr>
 <tr class="odd">
-<td><code>enabledPlugins</code></td>
+<td><code>enabled<wbr>Plugins</code></td>
 <td>逐項指定必須啟用或停用的 Plugin，不等同完整的允許清單</td>
 </tr>
 <tr class="even">
-<td><code>strictKnownMarketplaces</code></td>
+<td><code>strict<wbr>Known<wbr>Marketplaces</code></td>
 <td>限制 Marketplace 來源</td>
 </tr>
 <tr class="odd">
-<td><code>strictPluginOnlyCustomization</code></td>
+<td><code>strict<wbr>Plugin<wbr>Only<wbr>Customization</code></td>
 <td>以陣列指定 <code>skills</code>、<code>agents</code>、<code>hooks</code>、<code>mcp</code>、<code>extensions</code> 等類別，須來自符合資格的 Plugin 或 Managed Settings，而非使用者或專案的獨立設定。只限制來源，不停用功能</td>
 </tr>
 <tr class="even">
-<td><code>permissions.disableBypassPermissionsMode</code></td>
-<td>設為 <code>"disable"</code> 禁止 <code>allow-all</code>；不會一併禁止輔助核准</td>
+<td><code>permissions.<wbr>disable<wbr>Bypass<wbr>Permissions<wbr>Mode</code></td>
+<td>設為 <code>"disable"</code> 禁止 <code>allow-<wbr>all</code>；不會一併禁止輔助核准</td>
 </tr>
 <tr class="odd">
-<td><code>permissions.ask</code></td>
+<td><code>permissions.<wbr>ask</code></td>
 <td>敏感操作要求逐次核准；核准者是否必須為真人，須依執行環境驗證</td>
 </tr>
 <tr class="even">
@@ -680,28 +691,28 @@ ul.task-list li input[type="checkbox"] {
 <td>Public Code Matching</td>
 <td><strong>未確認</strong>：<code>Allow</code>／<code>Block</code> 的統一初始值不明。組織授權者繼承組織或企業政策；同企業多組織衝突時採較嚴格者</td>
 <td>Block</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#enabling-or-disabling-suggestions-matching-public-code">政策繼承</a>、<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts">衝突處理</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies#enabling-or-disabling-suggestions-matching-public-code">政策繼承</a>、<br><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts">衝突處理</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">P0</td>
 <td>Data Privacy</td>
 <td><strong>官方行為</strong>：Business／Enterprise 受 GitHub 資料保護協議保障，不顯示個人的 AI 模型訓練選項；不代表資料一律零保留</td>
 <td>Enterprise-approved Policy</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">資料使用</a>、<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy">模型例外</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">資料使用</a>、<br><a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy">模型例外</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">P0</td>
 <td>Repository Access</td>
 <td><strong>條件式預設</strong>：啟用 Copilot in the cloud 後，預設納入組織所有 Repository；既有排除仍有效</td>
 <td>Least Privilege</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories">存取範圍</a>、<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#how-your-existing-settings-were-migrated">政策移轉</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories">存取範圍</a>、<br><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#how-your-existing-settings-were-migrated">政策移轉</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">P0</td>
 <td>Agent Execution Environment Permissions</td>
 <td><strong>官方行為</strong>：檔案、網路與憑證權限依環境而異；未啟用本機沙箱時，Shell 命令以目前使用者的系統權限執行</td>
 <td>Restricted</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes">本機沙箱</a>、<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-session-environments">雲端環境</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes">本機沙箱</a>、<br><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-session-environments">雲端環境</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">P0</td>
@@ -722,7 +733,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Code Review Policies</td>
 <td><strong>條件式預設</strong>：企業或組織政策允許後，預設手動請求審查，結果為 <code>Comment</code>，不計入必要核准。可另設自動審查</td>
 <td>Required Review Controls</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-code-review">功能政策</a>、<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">審查行為</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-code-review">功能政策</a>、<br><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review">審查行為</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">P1</td>
@@ -909,8 +920,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Agent Permission Bypass</td>
-<td><strong>未確認</strong>：跨 Client 的初始設定不明。Cloud Sandbox 預設採輔助核准，未禁止時可切換至 <code>allow-all</code></td>
-<td>禁止 <code>allow-all</code>，另驗證人工核准要求</td>
+<td><strong>未確認</strong>：跨 Client 的初始設定不明。Cloud Sandbox 預設採輔助核准，未禁止時可切換至 <code>allow-<wbr>all</code></td>
+<td>禁止 <code>allow-<wbr>all</code>，另驗證人工核准要求</td>
 </tr>
 <tr class="even">
 <td>Sandbox Policies</td>
@@ -1049,7 +1060,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>13</td>
 <td>Agent Permission Bypass</td>
-<td>確認已禁止 <code>allow-all</code>，另查輔助核准是否符合規範</td>
+<td>確認已禁止 <code>allow-<wbr>all</code>，另查輔助核准是否符合規範</td>
 <td style="text-align: left;">每月</td>
 </tr>
 <tr class="even">
