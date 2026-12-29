@@ -14,7 +14,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      # PDF output uses CJKmainfont "Noto Sans CJK TC" (see posts/_metadata.yml); the runner image has no CJK fonts.
+      # PDF output uses CJKmainfont "Noto Sans CJK TC" (see _quarto-pdf.yml); the runner image has no CJK fonts.
       - name: Install CJK fonts
         run: |
           sudo apt-get update
@@ -26,7 +26,7 @@ jobs:
         with:
           tinytex: true
 
-      # Latin fonts in posts/_metadata.yml: TeX Gyre Pagella / Heros (mainfont, sansfont) and Latin Modern Mono Light Cond
+      # Latin fonts in _quarto-pdf.yml: TeX Gyre Pagella / Heros (mainfont, sansfont) and Latin Modern Mono Light Cond
       # (monofont) come from the TeX Live packages tex-gyre and lm. Quarto's TinyTeX ships them, but fontspec looks fonts up
       # by name, so Quarto's auto-install would not fetch them if they were missing. The TinyTeX bin dir is not on PATH
       # (quarto-actions/setup adds ~/bin, which doesn't exist); only if a font is missing, install the packages
@@ -42,9 +42,11 @@ jobs:
             kpsewhich "$f" || { echo "::error::$f not found"; exit 1; }
           done
 
+      # The "pdf" profile (_quarto-pdf.yml) adds the post PDFs; local renders and previews without it are HTML-only.
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUARTO_PROFILE: pdf

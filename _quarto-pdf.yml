@@ -1,0 +1,59 @@
+# "pdf" profile: adds a PDF of every post next to its HTML page.
+# Activate it with `quarto render --profile pdf` (or QUARTO_PROFILE=pdf, as the publish workflow does);
+# without it, `quarto render` / `quarto preview` produce HTML only, which keeps local previews fast.
+# The profile format applies only to pages that declare no `format:` of their own (in front matter or a
+# _metadata.yml), because any such format list replaces the project formats:
+# - posts must not declare `format:`, or they lose the PDF; set common options such as `toc: true` at the top level;
+# - pages outside posts/ (e.g. index.qmd) declare `format: html` to stay HTML-only.
+format:
+  pdf:
+    # HTML pages use toc-depth 2 (_quarto.yml); the PDF table of contents lists top-level sections only.
+    toc-depth: 1
+    # The CJKoptions below are LuaTeX-ja (luatexja-fontspec) specific.
+    pdf-engine: lualatex
+    # Latin body text and headings use the TeX Live-bundled TeX Gyre fonts; code uses Latin Modern Mono (see below);
+    # Chinese text is typeset separately by CJKmainfont below.
+    # The TeX Gyre serif/sans faces are larger than the Latin Modern default (x-height +9% / +18%),
+    # so Latin text looked oversized next to the CJK glyphs, most visibly in narrow table cells.
+    # Scale matches their x-height to Latin Modern.
+    mainfont: "TeX Gyre Pagella"
+    mainfontoptions:
+      - Scale=0.92
+    sansfont: "TeX Gyre Heros"
+    sansfontoptions:
+      - Scale=0.85
+    # Inline code: TeX Gyre Cursor (Courier-like) is ~40% wider than body text and its x-height shrinks
+    # when scaled to fit, so `code` looked too long. The condensed Latin Modern mono keeps the body x-height
+    # (4.25pt vs 4.31pt at 10pt) with a width close to the proportional text, and ships with every TeX Live.
+    monofont: "Latin Modern Mono Light Cond"
+    monofontoptions:
+      - Scale=1.1
+    CJKmainfont: "Noto Sans CJK TC"
+    # Windows installs Noto Sans CJK TC as a variable font (NotoSansCJKtc-VF.ttf), whose default
+    # instance is Thin and has no separate bold face; select the Regular/Bold named instances explicitly.
+    # JFM=quanjiao: Chinese full-width punctuation metrics (the default Japanese JFM overlaps ，。、).
+    # Each option is raw LaTeX so Pandoc doesn't escape the braces.
+    CJKoptions:
+      - '`YokoFeatures={JFM=quanjiao}`{=latex}'
+      - '`UprightFeatures={RawFeature={instance=Regular}}`{=latex}'
+      - '`BoldFont={Noto Sans CJK TC/B}`{=latex}'
+      - '`BoldFeatures={RawFeature={instance=Bold}}`{=latex}'
+    mermaid:
+      theme: forest
+    # Horizontal rules between table body rows (PDF only), and break points for long inline code in table
+    # cells (also registered for HTML in _quarto.yml); see each filter for details. table-code-breaks must
+    # run first: table-row-rules turns tables into raw LaTeX. Relative paths in project config resolve
+    # against the project root.
+    filters:
+      - at: post-render
+        path: filters/table-code-breaks.lua
+      - at: post-render
+        path: filters/table-row-rules.lua
+    include-in-header: 
+          text: |
+            \usepackage{fvextra}
+            \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+            \DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}
+            % Hide the front-matter date in the PDF title block; the date stays in the metadata for the HTML page and listing sort.
+            % The template sets \date{...} after header includes, so reset it at \begin{document}, before \maketitle.
+            \AtBeginDocument{\date{}}

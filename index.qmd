@@ -1,6 +1,8 @@
 ---
 title: "GitHub Copilot Enterprise 管理"
 lang: zh-TW
+# HTML only: an explicit format keeps the "pdf" profile (_quarto-pdf.yml) from adding a PDF of this page.
+format: html
 listing:
   contents: posts
   sort: "date desc"

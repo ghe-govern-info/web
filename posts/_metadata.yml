@@ -7,52 +7,5 @@ freeze: true
 # Enable banner style title blocks
 title-block-banner: true
 
-# Posts render to HTML (options from _quarto.yml) and PDF; pages outside posts/ (e.g. index.qmd) stay HTML-only.
-# Directory formats are added to a post's own front-matter formats, so list html here too.
-format:
-  html: default
-  pdf:
-    # The CJKoptions below are LuaTeX-ja (luatexja-fontspec) specific.
-    pdf-engine: lualatex
-    # Latin body text and headings use the TeX Live-bundled TeX Gyre fonts; code uses Latin Modern Mono (see below);
-    # Chinese text is typeset separately by CJKmainfont below.
-    # The TeX Gyre serif/sans faces are larger than the Latin Modern default (x-height +9% / +18%),
-    # so Latin text looked oversized next to the CJK glyphs, most visibly in narrow table cells.
-    # Scale matches their x-height to Latin Modern.
-    mainfont: "TeX Gyre Pagella"
-    mainfontoptions:
-      - Scale=0.92
-    sansfont: "TeX Gyre Heros"
-    sansfontoptions:
-      - Scale=0.85
-    # Inline code: TeX Gyre Cursor (Courier-like) is ~40% wider than body text and its x-height shrinks
-    # when scaled to fit, so `code` looked too long. The condensed Latin Modern mono keeps the body x-height
-    # (4.25pt vs 4.31pt at 10pt) with a width close to the proportional text, and ships with every TeX Live.
-    monofont: "Latin Modern Mono Light Cond"
-    monofontoptions:
-      - Scale=1.09
-    CJKmainfont: "Noto Sans CJK TC"
-    # Windows installs Noto Sans CJK TC as a variable font (NotoSansCJKtc-VF.ttf), whose default
-    # instance is Thin and has no separate bold face; select the Regular/Bold named instances explicitly.
-    # JFM=quanjiao: Chinese full-width punctuation metrics (the default Japanese JFM overlaps ，。、).
-    # Each option is raw LaTeX so Pandoc doesn't escape the braces.
-    CJKoptions:
-      - '`YokoFeatures={JFM=quanjiao}`{=latex}'
-      - '`UprightFeatures={RawFeature={instance=Regular}}`{=latex}'
-      - '`BoldFont={Noto Sans CJK TC/B}`{=latex}'
-      - '`BoldFeatures={RawFeature={instance=Bold}}`{=latex}'
-    mermaid:
-      theme: forest
-    # Horizontal rules between table body rows (PDF only); see the filter for details.
-    # Relative paths in _metadata.yml resolve against this directory.
-    filters:
-      - at: post-render
-        path: ../filters/table-row-rules.lua
-    include-in-header: 
-          text: |
-            \usepackage{fvextra}
-            \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
-            \DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}
-            % Hide the front-matter date in the PDF title block; the date stays in the metadata for the HTML page and listing sort.
-            % The template sets \date{...} after header includes, so reset it at \begin{document}, before \maketitle.
-            \AtBeginDocument{\date{}}
+# No `format:` here (or in a post's front matter): posts use the project formats, i.e. HTML from _quarto.yml,
+# plus PDF when rendered with the "pdf" profile (_quarto-pdf.yml). A format list here would replace them.

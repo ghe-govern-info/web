@@ -14,8 +14,13 @@ format:
   html:
     page-layout: full
     link-external-newwindow: true
+    toc-depth: 2
     theme:
       light: default
       dark: darkly
     css: styles.css
-  # PDF output is enabled for posts only; see posts/_metadata.yml.
+    # Lets long inline code wrap in tables with set column widths (also used by the PDF profile); see the filter.
+    filters:
+      - at: post-render
+        path: filters/table-code-breaks.lua
+  # PDF output for posts is opt-in through the "pdf" profile (quarto render --profile pdf); see _quarto-pdf.yml.
