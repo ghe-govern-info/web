@@ -10,7 +10,6 @@ format:
     toc-depth: 3
     number-sections: true
     code-copy: true
-    link-external-newwindow: true
 execute:
   enabled: false
 ---

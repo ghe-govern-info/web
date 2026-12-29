@@ -8,9 +8,12 @@ website:
     right:
       - icon: github
         href: https://github.com/
+        target: _blank
+        rel: noopener
 format:
   html:
     page-layout: full
+    link-external-newwindow: true
     theme:
       light: default
       dark: darkly
