@@ -6,14 +6,14 @@
       version="2.0">
 <channel>
 <title>GitHub Copilot Enterprise 管理建議設定</title>
-<link>https://your-website-url.example.com/</link>
-<atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
+<link>https://ghe-govern-info.github.io/web/</link>
+<atom:link href="https://ghe-govern-info.github.io/web/index.xml" rel="self" type="application/rss+xml"/>
 <description>GitHub Copilot </description>
 <generator>quarto-1.11.10</generator>
 <lastBuildDate>Mon, 28 Dec 2026 16:00:00 GMT</lastBuildDate>
 <item>
   <title>GitHub Copilot Enterprise 管理者治理設定檢查清單</title>
-  <link>https://your-website-url.example.com/posts/updates/2026_12/github-copilot-governance..html</link>
+  <link>https://ghe-govern-info.github.io/web/posts/updates/2026_12/github-copilot-governance..html</link>
   <description><![CDATA[ 
 
 
@@ -678,7 +678,7 @@
  ]]></description>
   <category>GHE</category>
   <category>GHCP</category>
-  <guid>https://your-website-url.example.com/posts/updates/2026_12/github-copilot-governance..html</guid>
+  <guid>https://ghe-govern-info.github.io/web/posts/updates/2026_12/github-copilot-governance..html</guid>
   <pubDate>Mon, 28 Dec 2026 16:00:00 GMT</pubDate>
 </item>
 </channel>
