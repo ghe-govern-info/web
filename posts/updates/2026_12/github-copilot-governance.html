@@ -350,17 +350,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>本文件適用於 GitHub Copilot Business / Enterprise，依截至 2026-12-29 查閱的 GitHub 官方文件與產品公告整理，並非特定企業的實測結果。</p>
+<p>本文件適用於 GitHub Copilot Business / Enterprise，依截至 2026-12-29 查閱的 GitHub 官方文件與產品公告整理結果。</p>
 <ul>
 <li><strong>官方預設</strong>：GitHub 明載的初始設定或預設選項。</li>
 <li><strong>條件式預設</strong>：僅在列出的政策、Client 或執行環境等條件下成立。</li>
 <li><strong>官方行為</strong>：GitHub 說明的運作規則，不代表開關的初始值。</li>
 <li><strong>未確認</strong>：官方資料不足以判定統一初始值，不應推定為啟用或停用。</li>
 </ul>
-<p><strong>建議值是企業治理建議，不是 GitHub 預設值。</strong> 稽核時應核對實際生效的政策、既有設定、授權來源及 Client 版本。</p>
+<p><strong>建議值是企業治理建議，不是 GitHub 預設值。</strong></p>
 </div>
 </div>
-<div style="page-break-after: always;"></div>
 <section id="優先級判讀方式" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="優先級判讀方式"><span class="header-section-number">1</span> 優先級判讀方式</h2>
 <p>以下分級參考 <a href="https://docs.github.com/en/copilot/get-started/enterprise-ai-governance">GitHub 企業導入指南</a>，是本文的<strong>企業治理建議</strong>，不是 GitHub 官方分級。優先級決定何時首次檢查，不代表必須啟用該功能，也不取代定期稽核。</p>
@@ -501,7 +500,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>P0</td>
 <td>MCP Allowlist</td>
-<td><strong>條件式預設</strong>：省略 <code>allowedMcpServers</code> 時，此層不限制來源；空陣列則只允許內建預設 Servers。適用範圍見下方</td>
+<td><strong>條件式預設</strong>：省略 <code>allowedMcpServers</code> 時，此層不限制來源；空陣列則只允許內建預設 Servers。</td>
 <td>Explicit Allowlist</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#allowedmcpservers">Allowlist</a></td>
 </tr>
@@ -616,7 +615,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>以上是<strong>策略</strong>，不是可直接貼入的 JSON。請依 <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings Schema</a> 的 Key、型別與 Client 支援矩陣建立設定檔。</p>
-<p><strong>逐次核准不一定是人工核准。</strong> <a href="https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands#how-assisted-permissions-works">輔助核准文件</a>指出，Copilot CLI 中符合條件的命令、檔案讀寫與 URL 請求，即使符合企業 <code>ask</code> 規則，也可能由模型核准。若要求真人確認，應另行限制<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disableassistedpermissionsmode">輔助核准</a>並驗證實際提示。<code>permissions.ask</code> 不適用於在 GitHub Actions 執行的雲端工作階段；<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP 工具</a>也可能由 Agent 自主呼叫。</p>
+<p>Permission 的 <strong>逐次核准不一定是人工核准。</strong> <a href="https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands#how-assisted-permissions-works">輔助核准文件</a>指出，Copilot CLI 中符合條件的命令、檔案讀寫與 URL 請求，即使符合企業 <code>ask</code> 規則，也可能由模型核准。若要求真人確認，應另行限制<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disableassistedpermissionsmode">輔助核准</a>並驗證實際提示。<code>permissions.ask</code> 不適用於在 GitHub Actions 執行的雲端工作階段；<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP 工具</a>也可能由 Agent 自主呼叫。</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
