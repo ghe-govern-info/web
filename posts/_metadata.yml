@@ -14,6 +14,23 @@ format:
   pdf:
     # The CJKoptions below are LuaTeX-ja (luatexja-fontspec) specific.
     pdf-engine: lualatex
+    # Latin body text and headings use the TeX Live-bundled TeX Gyre fonts; code uses Latin Modern Mono (see below);
+    # Chinese text is typeset separately by CJKmainfont below.
+    # The TeX Gyre serif/sans faces are larger than the Latin Modern default (x-height +9% / +18%),
+    # so Latin text looked oversized next to the CJK glyphs, most visibly in narrow table cells.
+    # Scale matches their x-height to Latin Modern.
+    mainfont: "TeX Gyre Pagella"
+    mainfontoptions:
+      - Scale=0.92
+    sansfont: "TeX Gyre Heros"
+    sansfontoptions:
+      - Scale=0.85
+    # Inline code: TeX Gyre Cursor (Courier-like) is ~40% wider than body text and its x-height shrinks
+    # when scaled to fit, so `code` looked too long. The condensed Latin Modern mono keeps the body x-height
+    # (4.25pt vs 4.31pt at 10pt) with a width close to the proportional text, and ships with every TeX Live.
+    monofont: "Latin Modern Mono Light Cond"
+    monofontoptions:
+      - Scale=1.09
     CJKmainfont: "Noto Sans CJK TC"
     # Windows installs Noto Sans CJK TC as a variable font (NotoSansCJKtc-VF.ttf), whose default
     # instance is Thin and has no separate bold face; select the Regular/Bold named instances explicitly.

@@ -26,6 +26,22 @@ jobs:
         with:
           tinytex: true
 
+      # Latin fonts in posts/_metadata.yml: TeX Gyre Pagella / Heros (mainfont, sansfont) and Latin Modern Mono Light Cond
+      # (monofont) come from the TeX Live packages tex-gyre and lm. Quarto's TinyTeX ships them, but fontspec looks fonts up
+      # by name, so Quarto's auto-install would not fetch them if they were missing. The TinyTeX bin dir is not on PATH
+      # (quarto-actions/setup adds ~/bin, which doesn't exist); only if a font is missing, install the packages
+      # ("tlmgr update --self" first: the bundled tlmgr refuses to install while it is older than the repository).
+      - name: Ensure LaTeX fonts
+        run: |
+          export PATH="$(dirname "$(find "$HOME/.TinyTeX/bin" -name tlmgr -print -quit)"):$PATH"
+          fonts="texgyrepagella-regular.otf texgyreheros-regular.otf lmmonoltcond10-regular.otf"
+          for f in $fonts; do
+            kpsewhich "$f" > /dev/null || { tlmgr update --self && tlmgr install tex-gyre lm; break; }
+          done
+          for f in $fonts; do
+            kpsewhich "$f" || { echo "::error::$f not found"; exit 1; }
+          done
+
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:

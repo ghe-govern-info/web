@@ -12,25 +12,23 @@ format:
     code-copy: true
   pdf:
     toc: true
-    toc-depth: 2
-    number-sections: false
+    toc-depth: 1
+    number-sections: true
 execute:
   enabled: false
 ---
 
 ::: {.callout-important}
 ### 如何判讀「預設值/行為」
-本文件適用於 GitHub Copilot Business / Enterprise，依截至 2026-12-29 查閱的 GitHub 官方文件與產品公告整理，並非特定企業的實測結果。
+本文件適用於 GitHub Copilot Business / Enterprise，依截至 2026-12-29 查閱的 GitHub 官方文件與產品公告整理結果。
 
 - **官方預設**：GitHub 明載的初始設定或預設選項。
 - **條件式預設**：僅在列出的政策、Client 或執行環境等條件下成立。
 - **官方行為**：GitHub 說明的運作規則，不代表開關的初始值。
 - **未確認**：官方資料不足以判定統一初始值，不應推定為啟用或停用。
 
-**建議值是企業治理建議，不是 GitHub 預設值。** 稽核時應核對實際生效的政策、既有設定、授權來源及 Client 版本。
+**建議值是企業治理建議，不是 GitHub 預設值。**
 :::
-
-{{< pagebreak >}}
 
 
 ## 優先級判讀方式
@@ -79,7 +77,7 @@ execute:
 | 優先級 | 設定項目 | 預設值/行為 | 建議值 | 官方文件 |
 |---------|----------------------|--------------------------------|----------------------|:--------------|
 | P0 | MCP servers in Copilot Policy | **條件式預設**：MCP 文件記載預設停用，但未配置時適用 GA 功能預設政策，可能自動啟用 | Enabled with Approved Servers | [MCP](https://docs.github.com/en/copilot/concepts/customizations/mcp)、[GA 政策](https://docs.github.com/en/copilot/concepts/enterprise/default-availability#what-counts-as-a-feature) |
-| P0 | MCP Allowlist | **條件式預設**：省略 `allowedMcpServers` 時，此層不限制來源；空陣列則只允許內建預設 Servers。適用範圍見下方 | Explicit Allowlist | [Allowlist](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#allowedmcpservers) |
+| P0 | MCP Allowlist | **條件式預設**：省略 `allowedMcpServers` 時，此層不限制來源；空陣列則只允許內建預設 Servers。 | Explicit Allowlist | [Allowlist](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#allowedmcpservers) |
 | P0 | Agent Tool Permissions | **條件式預設**：Cloud Sandbox 預設採互動模式與輔助核准；其他環境依 Client、權限模式與受管規則決定 | Least Privilege | [雲端核准](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-permissions-for-tool-calls)、[權限規則](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#permissions) |
 | P0 | Agent Permission Bypass | **未確認**：跨 Client 的初始設定不明。企業未禁止時，Cloud Sandbox 使用者可切換至 `allow-all`，但預設不是此模式 | Disabled | [雲端核准](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-permissions-for-tool-calls) |
 | P0 | Plugins / Marketplaces | **官方行為**：企業強制的 Plugin 與來源限制優先於團隊、Repository 預設及使用者偏好 | Approved Sources Only | [Plugin 政策](https://docs.github.com/en/copilot/concepts/enterprise/plugin-standards) |
@@ -107,7 +105,7 @@ execute:
 
 以上是**策略**，不是可直接貼入的 JSON。請依 [Managed Settings Schema](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) 的 Key、型別與 Client 支援矩陣建立設定檔。
 
-**逐次核准不一定是人工核准。** [輔助核准文件](https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands#how-assisted-permissions-works)指出，Copilot CLI 中符合條件的命令、檔案讀寫與 URL 請求，即使符合企業 `ask` 規則，也可能由模型核准。若要求真人確認，應另行限制[輔助核准](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disableassistedpermissionsmode)並驗證實際提示。`permissions.ask` 不適用於在 GitHub Actions 執行的雲端工作階段；[Repository MCP 工具](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)也可能由 Agent 自主呼叫。
+Permission 的 **逐次核准不一定是人工核准。** [輔助核准文件](https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands#how-assisted-permissions-works)指出，Copilot CLI 中符合條件的命令、檔案讀寫與 URL 請求，即使符合企業 `ask` 規則，也可能由模型核准。若要求真人確認，應另行限制[輔助核准](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disableassistedpermissionsmode)並驗證實際提示。`permissions.ask` 不適用於在 GitHub Actions 執行的雲端工作階段；[Repository MCP 工具](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)也可能由 Agent 自主呼叫。
 
 ::: {.callout-warning}
 ### MCP 多層次管理
@@ -119,7 +117,7 @@ execute:
 ::: {.callout-note}
 ### MCP Registry
 * **MCP Registry（Public Preview）：** 可在 Enterprise 或 Organization 設定 `MCP Registry URL` 與 `Restrict MCP access to registry servers`。`Registry only` 限制使用 Registry 內的 Servers，並會封鎖 Copilot Connectors；`Allow all` 則不施加此 Registry 限制，其他政策仍可能適用。Registry 限制僅比對 Server 名稱／ID，可能透過修改設定繞過；Copilot in the cloud 目前不支援此限制。請確認 [Client 支援與限制](https://docs.github.com/en/copilot/reference/enterprise-administrators/mcp-private-registry-enforcement)。
-* GitHub 建議優先使用正式推出的 Managed Settings Allowlist。若從 Registry 限制遷移至 Allowlist，官方建議將 Registry 存取政策設為 `Allow all` 以避免衝突，並可選擇清除 Registry URL；變更前應確認新控制已涵蓋受影響的 Clients 與執行環境。[Registry 設定](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry) | [Allowlist 前提](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#prerequisites)
+* GitHub 建議優先使用正式推出的 Managed Settings Allowlist。若從 Registry 限制遷移至 Allowlist，官方建議將 Registry 存取政策設為 `Allow all` 以避免衝突，並可選擇清除 Registry URL；變更前應確認新控制已涵蓋受影響的 Clients 與執行環境。[Registry 設定](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/restrict-based-on-registry)  |  [Allowlist 前提](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#prerequisites)
 :::
 
 ## Security / Privacy / Content Governance
@@ -166,7 +164,7 @@ execute:
 * **額外費用**：AI Credits Paid Usage Policy 預設啟用。建議設定 Enterprise Spending Limit，並啟用 `Stop usage when budget limit is reached`，否則達限仍可能繼續計費。
 * **通知**：[預算警示](https://docs.github.com/en/billing/concepts/budgets-and-alerts#budget-alerts)以設定的金額為準，並非共享額度耗用通知，也不會取代達限停止。個人預算並非所有情境都支援警示，應同時監控成本中心或企業用量。
 
-[計費](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) | [預算設定](https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls)
+[計費](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)  |  [預算設定](https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls)
 :::
 
 {{< pagebreak >}}
