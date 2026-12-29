@@ -9,7 +9,6 @@ format:
     toc: true
     toc-depth: 3
     number-sections: true
-    theme: cosmo
     code-copy: true
     link-external-newwindow: true
 execute:

@@ -4,7 +4,6 @@ project:
 website:
   description: "GitHub Copilot Enterprise Governance information"
   title: "GitHub Copilot Enterprise 管理建議設定"
-  site-url: "https://ghe-govern-info.github.io/web/"
   navbar:
     right:
       - icon: github
@@ -12,6 +11,6 @@ website:
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      light: default
+      dark: darkly
     css: styles.css
