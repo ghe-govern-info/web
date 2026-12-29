@@ -42,7 +42,10 @@ jobs:
             kpsewhich "$f" || { echo "::error::$f not found"; exit 1; }
           done
 
-      # The "pdf" profile (_quarto-pdf.yml) adds the post PDFs; local renders and previews without it are HTML-only.
+      # The "pdf" profile (_quarto-pdf.yml) adds a PDF next to each post's HTML page, i.e. `quarto render --profile pdf`;
+      # local renders and previews without it are HTML-only. Don't add `--to pdf` here: a whole-project render with it
+      # renders only the PDF format after clearing _site, so the HTML pages would be missing (and index.qmd gets a PDF).
+      # The render stays inside the publish step, which passes the site URL so sitemap.xml and robots.txt are generated.
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
