@@ -2,8 +2,9 @@ project:
   type: website
 
 website:
-  description: "GitHub Copilot "
+  description: "GitHub Copilot Enterprise Governance information"
   title: "GitHub Copilot Enterprise 管理建議設定"
+  site-url: "https://ghe-govern-info.github.io/web/"
   navbar:
     right:
       - icon: github
