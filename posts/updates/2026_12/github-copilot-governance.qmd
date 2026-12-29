@@ -35,8 +35,8 @@ execute:
 | P0 | Enterprise Copilot Policies | 依個別 Policy 決定 | Enterprise Controlled | [Policies](https://docs.github.com/en/copilot/concepts/enterprise/policies) |
 | P0 | Organization Copilot Policies | Inherited／依委派政策決定 | Selected Delegation | [Organization Policies](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies) |
 | P0 | Policy Inheritance | Enterprise 政策優先，衝突處理有例外 | Enterprise Baseline | [Policy Behavior](https://docs.github.com/en/copilot/concepts/enterprise/policies) |
-| P0 | Feature Availability | 未配置的 GA 功能由 Default Availability Policy 決定 | Approved Features Only | [Default Availability](https://docs.github.com/en/copilot/concepts/enterprise/default-availability) |
-| P0 | Model Availability | 未配置的 GA 模型由 Default Availability Policy 決定 | Approved Models Only | [Model Availability](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models) |
+| P0 | Feature Availability | 適用政策的未配置 GA 功能由 Default Availability Policy 決定；部分政策除外 | Approved Features Only | [Default Availability](https://docs.github.com/en/copilot/concepts/enterprise/default-availability) |
+| P0 | Model Availability | 適用政策且標示 `Delegate to Default Policy` 的模型遵循 Default Availability Policy；部分模型除外 | Approved Models Only | [Default Availability](https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy) |
 | P0 | Preview Features | 不受 GA Default Availability Policy 控制 | Disabled by Default；試點例外 | [Default Availability](https://docs.github.com/en/copilot/concepts/enterprise/default-availability) |
 | P1 | Enterprise Teams | 預設採 Organization-based Model Management | Enabled if Needed | [Model Availability](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models) |
 | P1 | Copilot CLI | 依 Feature Policy 決定 | Approved Users Only | [Policies](https://docs.github.com/en/copilot/concepts/enterprise/policies) |
@@ -44,6 +44,8 @@ execute:
 
 ::: {.callout-note}
 **兩項關鍵預設政策：** `Default policy for new features and clients` 與 `Default availability for released models`。建議受管制企業對未核准 GA 功能與模型採功能 `Disabled everywhere`、模型 `Disabled`，再逐項核准。這是建議值，**不是官方出廠預設值**。[官方說明](https://docs.github.com/en/copilot/concepts/enterprise/default-availability)
+
+功能政策不涵蓋所有政策，例如 CLI 與 VS Code 的 `Store local sessions in the Cloud`。模型政策亦有例外：部分 Open Weight 模型及不受 GitHub 資料保留協議涵蓋的模型，不論預設政策為何均預設停用；請確認[官方例外清單](https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy)。
 :::
 
 ## Agents / MCP / Extensions
@@ -51,7 +53,7 @@ execute:
 | 優先級 | 設定項目 | 官方預設值／行為 | 建議值 | 官方文件 |
 |---|---|---|---|---|
 | P0 | MCP servers in Copilot Policy | **Disabled by default** | Enabled with Approved Servers | [MCP](https://docs.github.com/en/copilot/concepts/customizations/mcp) |
-| P0 | MCP Allowlist | 省略 `allowedMcpServers` 時允許所有 Servers，但仍受 Deny Rules 約束 | Explicit Allowlist | [Managed Settings](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) |
+| P0 | MCP Allowlist | 省略 `allowedMcpServers` 時不設 Allowlist 限制；Deny Rules 與內建預設 Servers 的例外見下方說明 | Explicit Allowlist | [MCP Allowlist](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#evaluation-rules) |
 | P0 | MCP Denylist | 未確認統一預設清單 | Block Known Risks | [MCP Allowlist](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist) |
 | P0 | Agent Tool Permissions | 依 Client／Permission Mode 決定 | Least Privilege | [Managed Settings](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) |
 | P0 | Permission Bypass | 未確認跨 Client 統一預設值 | Disabled | [Managed Settings](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) |
@@ -73,10 +75,12 @@ execute:
 | `permissions.ask` | 敏感操作要求人工核准 |
 | `sandbox` | 設定最低檔案系統、網路及執行限制 |
 
-以上是**策略**，不是可直接貼入的 JSON。請以 [Managed Settings Schema](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) 的實際 Key、型別與 Client 支援矩陣建立設定檔。
+以上是**策略**，不是可直接貼入的 JSON。請以 [Managed Settings Schema](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) 的實際 Key、型別與 Client 支援矩陣建立設定檔。`permissions.ask` 不適用於 Copilot in the cloud 的 GitHub Actions 執行環境；Repository MCP 工具亦可能由 Agent 自主呼叫，不能假設所有環境都會要求人工核准。[Repository MCP](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)
 
 ::: {.callout-warning}
-**MCP 不只一層：** Enterprise MCP Policy 預設 Disabled，但 GitHub 文件亦指出 Repository 層級 Copilot Cloud Agent / Code Review 的 GitHub MCP Server 與 Playwright MCP Server 預設啟用。兩者適用範圍不同，應分別檢查。另需注意 Managed Settings MCP Allowlist 不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。[MCP Policy](https://docs.github.com/en/copilot/concepts/customizations/mcp) · [Repository MCP](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)
+**MCP 不只一層：** GitHub 文件指出 `MCP servers in Copilot` 政策預設 Disabled，Repository 的 Copilot Cloud Agent / Code Review 則預設配置 GitHub 與 Playwright MCP Servers。預設配置不代表一定可執行：[Allowlist 文件](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#prerequisites)指出執行 MCP Servers 須先啟用 MCP 政策，實際狀態也應檢查適用的預設可用性政策。
+
+依 [Allowlist 評估順序](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#evaluation-rules)，內建預設 Servers 優先允許，再評估其他 Servers 的 Denylist 與 Allowlist；因此不可假設 Denylist 能封鎖內建預設 Servers。`allowedMcpServers` 和 `deniedMcpServers` 也不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。[MCP Policy](https://docs.github.com/en/copilot/concepts/customizations/mcp) · [Repository MCP](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)
 :::
 
 ## Security / Privacy / Content Governance
@@ -106,15 +110,15 @@ execute:
 | P0 | AI Credits Usage | 依實際 Token／模型使用計算 | Monitored | [Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) |
 | P0 | AI Credits Paid Usage Policy | **Enabled by default** | Enabled with Spending Limits | [Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) |
 | P0 | Spending Limits | 未確認統一預設金額 | Configured | [Budgets](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets) |
-| P0 | Stop Usage at Limit | 未確認統一預設值 | Enabled | [Budget Setup](https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls) |
-| P0 | Per-user Budgets | 未確認統一預設金額 | Configured | [Budgets](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets) |
+| P0 | Stop Usage at Limit | Enterprise、Organization、Cost Center Spending Limits 預設關閉 | Enabled | [Budgets](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets#how-billing-flows-through-budgets) |
+| P0 | Per-user Budgets | 未確認統一預設金額；達限一律強制停止 | Configured | [Budgets](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets) |
 | P1 | Usage Reports | 提供報表，非單一開關 | Weekly Review | [Company Spending](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending) |
 | P1 | Model Cost | 依模型與 Token Usage 計算 | Approved Model Policy | [Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) |
 | P1 | Cost Centers | 依企業配置決定 | Configure if Applicable | [Company Spending](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending) |
 | P1 | Billing Alerts | 未確認統一預設值 | Enabled | [Company Spending](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/manage-company-spending) |
 
 ::: {.callout-tip}
-GitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；**AI Credits Paid Usage Policy 預設 Enabled**。建議設定 Universal User-level Budget、Enterprise Spending Limit，並啟用 `Stop usage when budget limit is reached`。[計費](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) · [預算設定](https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls)
+GitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；**AI Credits Paid Usage Policy 預設 Enabled**。建議設定 Universal User-level Budget、Enterprise Spending Limit，並在適用的 Spending Limits 啟用 `Stop usage when budget limit is reached`；User-level Budget 一律強制停止，沒有此選項。[計費](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) · [預算設定](https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls)
 :::
 
 ## 管理者最需注意的預設行為
@@ -122,11 +126,12 @@ GitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額
 | 項目 | 官方行為 | 管理建議 |
 |---|---|---|
 | MCP Servers in Copilot | Disabled by default | 經核准後啟用，搭配 Allowlist |
-| MCP Allowlist | 省略時不限制 Allowlist，仍受 Denylist 約束 | Explicit Allowlist |
-| GA Feature Availability | 由 Default Availability Policy 決定 | 未核准功能預設關閉 |
-| GA Model Availability | 由 Default Availability Policy 決定 | 未核准模型預設關閉 |
+| MCP Allowlist | 省略時不限制 Allowlist；內建預設 Servers 優先允許，其他 Servers 仍受 Denylist 約束 | Explicit Allowlist |
+| GA Feature Availability | 適用政策的未配置功能由 Default Availability Policy 決定；部分政策除外 | 未核准功能預設關閉 |
+| GA Model Availability | 適用政策的模型由 Default Availability Policy 決定；部分模型除外 | 未核准模型預設關閉 |
 | Enterprise Teams Model Management | 預設 Organization-based | 視需求採用 Enterprise Teams |
 | AI Credits Paid Usage | Enabled by default | 設定預算與費用限制 |
+| Stop Usage at Limit | Spending Limits 預設關閉；User-level Budgets 一律強制停止 | 在適用的 Spending Limits 啟用 |
 | Content Exclusion | 需建立排除規則 | 排除敏感內容並搭配權限控制 |
 | Public Code Matching | 未確認統一企業預設 | 明確設定 Block |
 | Permission Bypass | 未確認跨 Client 統一預設 | 明確禁止不受限制模式 |
