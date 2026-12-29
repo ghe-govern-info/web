@@ -288,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
       <h1 class="title">GitHub Copilot Enterprise 管理者治理設定檢查清單</h1>
-            <p class="subtitle lead">官方預設行為、建議基準與官方文件</p>
+            <p class="subtitle lead">官方預設行為、建議基準與官方參考文件</p>
                                 <div class="quarto-categories">
                 <div class="quarto-category">GHE</div>
                 <div class="quarto-category">GHCP</div>
@@ -542,7 +542,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>P1</td>
 <td>MCP Denylist</td>
-<td><strong>官方行為</strong>：各來源的封鎖清單取聯集，未確認統一的預設封鎖清單</td>
+<td><strong>官方行為</strong>：各來源的封鎖清單取聯集，未提供預設封鎖清單，需自行設定。</td>
 <td>Block Known Risks</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#deniedmcpservers">Denylist</a></td>
 </tr>
@@ -556,9 +556,9 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>P1</td>
 <td>Agent Skills</td>
-<td><strong>官方行為</strong>：支援的 Client 可依任務相關性載入可用的 Skills；未確認統一的企業開關預設值</td>
-<td>Reviewed Skills</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills">Agent Skills</a></td>
+<td><strong>官方行為</strong>：支援的 Client 可依任務相關性載入可用的 Agent Skills</td>
+<td>Reviewed Skills；可用 <code>strictPluginOnlyCustomization</code> 限制 Skills 來源</td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills">Agent Skills</a>、<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization">來源限制</a></td>
 </tr>
 <tr class="odd">
 <td>P2</td>
@@ -601,14 +601,18 @@ ul.task-list li input[type="checkbox"] {
 <td>限制 Marketplace 來源</td>
 </tr>
 <tr class="odd">
+<td><code>strictPluginOnlyCustomization</code></td>
+<td>以陣列指定 <code>skills</code>、<code>agents</code>、<code>hooks</code>、<code>mcp</code>、<code>extensions</code> 等類別，須來自符合資格的 Plugin 或 Managed Settings，而非使用者或專案的獨立設定。只限制來源，不停用功能</td>
+</tr>
+<tr class="even">
 <td><code>permissions.disableBypassPermissionsMode</code></td>
 <td>設為 <code>"disable"</code> 禁止 <code>allow-all</code>；不會一併禁止輔助核准</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>permissions.ask</code></td>
 <td>敏感操作要求逐次核准；核准者是否必須為真人，須依執行環境驗證</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>sandbox</code></td>
 <td>設定最低檔案系統、網路及執行限制</td>
 </tr>
