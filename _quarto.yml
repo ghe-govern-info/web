@@ -18,3 +18,4 @@ format:
       light: default
       dark: darkly
     css: styles.css
+  # PDF output is enabled for posts only; see posts/_metadata.yml.

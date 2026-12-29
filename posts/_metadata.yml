@@ -6,3 +6,36 @@ freeze: true
 
 # Enable banner style title blocks
 title-block-banner: true
+
+# Posts render to HTML (options from _quarto.yml) and PDF; pages outside posts/ (e.g. index.qmd) stay HTML-only.
+# Directory formats are added to a post's own front-matter formats, so list html here too.
+format:
+  html: default
+  pdf:
+    # The CJKoptions below are LuaTeX-ja (luatexja-fontspec) specific.
+    pdf-engine: lualatex
+    CJKmainfont: "Noto Sans CJK TC"
+    # Windows installs Noto Sans CJK TC as a variable font (NotoSansCJKtc-VF.ttf), whose default
+    # instance is Thin and has no separate bold face; select the Regular/Bold named instances explicitly.
+    # JFM=quanjiao: Chinese full-width punctuation metrics (the default Japanese JFM overlaps ，。、).
+    # Each option is raw LaTeX so Pandoc doesn't escape the braces.
+    CJKoptions:
+      - '`YokoFeatures={JFM=quanjiao}`{=latex}'
+      - '`UprightFeatures={RawFeature={instance=Regular}}`{=latex}'
+      - '`BoldFont={Noto Sans CJK TC/B}`{=latex}'
+      - '`BoldFeatures={RawFeature={instance=Bold}}`{=latex}'
+    mermaid:
+      theme: forest
+    # Horizontal rules between table body rows (PDF only); see the filter for details.
+    # Relative paths in _metadata.yml resolve against this directory.
+    filters:
+      - at: post-render
+        path: ../filters/table-row-rules.lua
+    include-in-header: 
+          text: |
+            \usepackage{fvextra}
+            \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+            \DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}
+            % Hide the front-matter date in the PDF title block; the date stays in the metadata for the HTML page and listing sort.
+            % The template sets \date{...} after header includes, so reset it at \begin{document}, before \maketitle.
+            \AtBeginDocument{\date{}}

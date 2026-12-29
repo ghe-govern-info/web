@@ -14,8 +14,17 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      # PDF output uses CJKmainfont "Noto Sans CJK TC" (see posts/_metadata.yml); the runner image has no CJK fonts.
+      - name: Install CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      # TinyTeX provides lualatex for the PDF format; Quarto auto-installs missing LaTeX packages (e.g. luatexja).
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
 
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2

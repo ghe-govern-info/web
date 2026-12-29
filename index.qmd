@@ -1,5 +1,6 @@
 ---
 title: "GitHub Copilot Enterprise 管理"
+lang: zh-TW
 listing:
   contents: posts
   sort: "date desc"
