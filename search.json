@@ -1,79 +1,79 @@
 [
   {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html",
-    "href": "posts/updates/2026_12/github-copilot-governance..html",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "",
-    "text": "重要\n\n\n\n本文件適用於 GitHub Copilot Business / Enterprise，整理截至 2026-12-29 查閱的 GitHub 官方文件。官方預設行為與企業建議值必須分開理解。若官方未明確記載跨方案、跨 Client 的統一預設值，標示為「未確認」，不應推定為 Enabled 或 Disabled。設定可能依方案、政策繼承、Client 版本及 Preview 狀態而異。"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#判讀方式",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#判讀方式",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "1 判讀方式",
-    "text": "1 判讀方式\n\nP0：正式導入或啟用相關功能前優先檢查。\nP1：納入定期治理與稽核。\nUnconfigured：未明確配置，可能受上層或 Default Availability Policy 影響。\nInherited：由 Enterprise / Organization 政策決定。\nN/A：管理流程或治理要求，並非單一開關。\n未確認：引用的官方文件未提供可確認的統一預設值。"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#enterprise-organization-policies",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#enterprise-organization-policies",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "2 Enterprise / Organization Policies",
-    "text": "2 Enterprise / Organization Policies\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nEnterprise Copilot Policies\n依個別 Policy 決定\nEnterprise Controlled\nPolicies\n\n\nP0\nOrganization Copilot Policies\nInherited／依委派政策決定\nSelected Delegation\nOrganization Policies\n\n\nP0\nPolicy Inheritance\nEnterprise 政策優先，衝突處理有例外\nEnterprise Baseline\nPolicy Behavior\n\n\nP0\nFeature Availability\n未配置的 GA 功能由 Default Availability Policy 決定\nApproved Features Only\nDefault Availability\n\n\nP0\nModel Availability\n未配置的 GA 模型由 Default Availability Policy 決定\nApproved Models Only\nModel Availability\n\n\nP0\nPreview Features\n不受 GA Default Availability Policy 控制\nDisabled by Default；試點例外\nDefault Availability\n\n\nP1\nEnterprise Teams\n預設採 Organization-based Model Management\nEnabled if Needed\nModel Availability\n\n\nP1\nCopilot CLI\n依 Feature Policy 決定\nApproved Users Only\nPolicies\n\n\nP1\nCopilot Cloud Agent\n依 Enterprise／Organization／Repository 政策決定\nSelected Repositories\nCloud Agent Guardrails\n\n\n\n\n\n\n\n\n\n註釋\n\n\n\n兩項關鍵預設政策： Default policy for new features and clients 與 Default availability for released models。建議受管制企業對未核准 GA 功能與模型採功能 Disabled everywhere、模型 Disabled，再逐項核准。這是建議值，不是官方出廠預設值。官方說明"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#agents-mcp-extensions",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#agents-mcp-extensions",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "3 Agents / MCP / Extensions",
-    "text": "3 Agents / MCP / Extensions\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nMCP servers in Copilot Policy\nDisabled by default\nEnabled with Approved Servers\nMCP\n\n\nP0\nMCP Allowlist\n省略 allowedMcpServers 時允許所有 Servers，但仍受 Deny Rules 約束\nExplicit Allowlist\nManaged Settings\n\n\nP0\nMCP Denylist\n未確認統一預設清單\nBlock Known Risks\nMCP Allowlist\n\n\nP0\nAgent Tool Permissions\n依 Client／Permission Mode 決定\nLeast Privilege\nManaged Settings\n\n\nP0\nPermission Bypass\n未確認跨 Client 統一預設值\nDisabled\nManaged Settings\n\n\nP1\nCustom Agents\n依功能與政策決定\nApproved Agents Only\nGovernance\n\n\nP1\nAgent Skills\n未確認統一預設值\nReviewed Skills\nGovernance\n\n\nP1\nPlugins / Marketplaces\n依 Plugin Policies 與 Managed Settings 決定\nApproved Sources Only\nManaged Settings\n\n\nP1\nManaged Settings JSON\n需由管理者部署與維護\nCentrally Managed\nManaged Settings\n\n\nP1\nSandbox Policies\n依 Client 與版本決定\nEnabled / Restricted\nManaged Settings\n\n\n\n\n3.1 建議檢查的 Managed Settings Keys\n\n\n\nKey\n建議策略\n\n\n\n\nallowedMcpServers\n明確列出核准的 MCP Servers\n\n\ndeniedMcpServers\n封鎖已知高風險 Servers\n\n\nenabledPlugins\n僅啟用核准 Plugins\n\n\nstrictKnownMarketplaces\n限制 Marketplace 來源\n\n\nBypass Permissions Mode 相關控制\n禁止不受限制的工具核准繞過\n\n\npermissions.ask\n敏感操作要求人工核准\n\n\nsandbox\n設定最低檔案系統、網路及執行限制\n\n\n\n以上是策略，不是可直接貼入的 JSON。請以 Managed Settings Schema 的實際 Key、型別與 Client 支援矩陣建立設定檔。\n\n\n\n\n\n\n警告\n\n\n\nMCP 不只一層： Enterprise MCP Policy 預設 Disabled，但 GitHub 文件亦指出 Repository 層級 Copilot Cloud Agent / Code Review 的 GitHub MCP Server 與 Playwright MCP Server 預設啟用。兩者適用範圍不同，應分別檢查。另需注意 Managed Settings MCP Allowlist 不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。MCP Policy · Repository MCP"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#security-privacy-content-governance",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#security-privacy-content-governance",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "4 Security / Privacy / Content Governance",
-    "text": "4 Security / Privacy / Content Governance\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nContent Exclusion\n需設定排除規則；未確認全域預設清單\nExclude Sensitive Content\nConfigure Exclusion\n\n\nP0\nPublic Code Matching\n未確認 Business／Enterprise 統一預設值\nBlock\nOrganization Policies\n\n\nP0\nData Privacy\nN/A；依方案與相關政策\nEnterprise-approved Policy\nGovernance\n\n\nP0\nRepository Access\n依 Agent／Repository 政策決定\nLeast Privilege\nCloud Agent Guardrails\n\n\nP0\nAgent Permissions\n依 Client／Agent 執行環境決定\nRestricted\nManaged Settings\n\n\nP1\nNetwork Restrictions\n依企業網路環境決定\nCorporate Network Policy\nGovernance\n\n\nP1\nAudit Logs\n提供 Audit Log，非單一開關\nRegular Review\nReview Audit Logs\n\n\nP1\nThird-party MCP Security\n依 MCP Policies／Server Configuration 決定\nApproved / Restricted\nMCP Management\n\n\nP1\nCode Review Policies\n依 Repository Rulesets 決定\nRequired Review Controls\nCloud Agent Guardrails\n\n\n\n\n\n\n\n\n\n重要\n\n\n\nContent Exclusion 不等於存取控制。 GitHub 說明它不是檔案系統安全邊界，第三方 MCP Server 也不一定遵守排除規則。應搭配 Repository Permissions、Secrets Management、Agent Permissions 與 Branch Rulesets。官方限制"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#licensing-ai-usage-budget-controls",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#licensing-ai-usage-budget-controls",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "5 Licensing / AI Usage / Budget Controls",
-    "text": "5 Licensing / AI Usage / Budget Controls\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nCopilot Licensing\n依購買方案決定\nApproved Plan\nBilling\n\n\nP0\nSeat Assignment\n依授權配置決定\nActive Users Only\nCompany Spending\n\n\nP0\nAI Credits Usage\n依實際 Token／模型使用計算\nMonitored\nBilling\n\n\nP0\nAI Credits Paid Usage Policy\nEnabled by default\nEnabled with Spending Limits\nBilling\n\n\nP0\nSpending Limits\n未確認統一預設金額\nConfigured\nBudgets\n\n\nP0\nStop Usage at Limit\n未確認統一預設值\nEnabled\nBudget Setup\n\n\nP0\nPer-user Budgets\n未確認統一預設金額\nConfigured\nBudgets\n\n\nP1\nUsage Reports\n提供報表，非單一開關\nWeekly Review\nCompany Spending\n\n\nP1\nModel Cost\n依模型與 Token Usage 計算\nApproved Model Policy\nBilling\n\n\nP1\nCost Centers\n依企業配置決定\nConfigure if Applicable\nCompany Spending\n\n\nP1\nBilling Alerts\n未確認統一預設值\nEnabled\nCompany Spending\n\n\n\n\n\n\n\n\n\n提示\n\n\n\nGitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；AI Credits Paid Usage Policy 預設 Enabled。建議設定 Universal User-level Budget、Enterprise Spending Limit，並啟用 Stop usage when budget limit is reached。計費 · 預算設定"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#管理者最需注意的預設行為",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#管理者最需注意的預設行為",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "6 管理者最需注意的預設行為",
-    "text": "6 管理者最需注意的預設行為\n\n\n\n\n\n\n\n\n項目\n官方行為\n管理建議\n\n\n\n\nMCP Servers in Copilot\nDisabled by default\n經核准後啟用，搭配 Allowlist\n\n\nMCP Allowlist\n省略時不限制 Allowlist，仍受 Denylist 約束\nExplicit Allowlist\n\n\nGA Feature Availability\n由 Default Availability Policy 決定\n未核准功能預設關閉\n\n\nGA Model Availability\n由 Default Availability Policy 決定\n未核准模型預設關閉\n\n\nEnterprise Teams Model Management\n預設 Organization-based\n視需求採用 Enterprise Teams\n\n\nAI Credits Paid Usage\nEnabled by default\n設定預算與費用限制\n\n\nContent Exclusion\n需建立排除規則\n排除敏感內容並搭配權限控制\n\n\nPublic Code Matching\n未確認統一企業預設\n明確設定 Block\n\n\nPermission Bypass\n未確認跨 Client 統一預設\n明確禁止不受限制模式"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#定期稽核清單",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#定期稽核清單",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "7 定期稽核清單",
-    "text": "7 定期稽核清單\n以下頻率為企業治理建議，非 GitHub 官方強制規定。\n\n\n\n#\n設定項目\n建議值\n建議頻率\n\n\n\n\n1\nEnterprise Policies\nEnterprise Controlled\n每月\n\n\n2\nOrganization Delegation\nSelected Delegation\n每月\n\n\n3\nAI Model Availability\nApproved Models Only\n模型更新時\n\n\n4\nPreview Features\nDisabled by Default\n功能更新時\n\n\n5\nMCP Allowlist\nExplicit Allowlist\nMCP 變更時\n\n\n6\nMCP Denylist\nBlock Known Risks\nMCP 變更時\n\n\n7\nAgent Permission Bypass\nDisabled\n每月\n\n\n8\nManaged Settings\nCentrally Managed\n設定變更時\n\n\n9\nContent Exclusion\nExclude Sensitive Content\n每月\n\n\n10\nPublic Code Matching\nBlock\n每季\n\n\n11\nRepository Access\nLeast Privilege\n每月\n\n\n12\nAudit Logs\nRegular Review\n每週\n\n\n13\nCopilot Seat Assignment\nActive Users Only\n每月\n\n\n14\nAI Credits Usage\nMonitored\n每週\n\n\n15\nPer-user Budget\nConfigured\n每月\n\n\n16\nSpending Limits\nConfigured\n每月\n\n\n17\nStop Usage at Limit\nEnabled\n每月"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#結論",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#結論",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "8 結論",
-    "text": "8 結論\n企業治理應同時檢查 Enterprise、Organization、Repository、Client、Managed Settings 與 Billing，而非只比較 Enabled / Disabled。優先確認 MCP、預設功能與模型政策、Agent Permissions、Content Exclusion，以及 AI Credits Paid Usage 和預算控制。"
-  },
-  {
-    "objectID": "posts/updates/2026_12/github-copilot-governance..html#官方參考入口",
-    "href": "posts/updates/2026_12/github-copilot-governance..html#官方參考入口",
-    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
-    "section": "9 官方參考入口",
-    "text": "9 官方參考入口\n\nGitHub Copilot Enterprise Policies\nDefault Availability of Features and Models\nEnterprise Managed Settings Reference\nGovernance Controls\nBilling and Usage\nBudgets"
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "GitHub Copilot Enterprise 管理",
     "section": "",
     "text": "GitHub Copilot Enterprise 管理者治理設定檢查清單\n\n\n官方預設行為、建議基準與官方文件\n\n\n\nGHE\n\nGHCP\n\n\n\n\n\n\n\n\n\n\n\nDec 29, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html",
+    "href": "posts/updates/2026_12/github-copilot-governance.html",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "",
+    "text": "重要\n\n\n\n本文件適用於 GitHub Copilot Business / Enterprise，整理截至 2026-12-29 查閱的 GitHub 官方文件。官方預設行為與企業建議值必須分開理解。若官方未明確記載跨方案、跨 Client 的統一預設值，標示為「未確認」，不應推定為 Enabled 或 Disabled。設定可能依方案、政策繼承、Client 版本及 Preview 狀態而異。"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#判讀方式",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#判讀方式",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "1 判讀方式",
+    "text": "1 判讀方式\n\nP0：正式導入或啟用相關功能前優先檢查。\nP1：納入定期治理與稽核。\nUnconfigured：未明確配置，可能受上層或 Default Availability Policy 影響。\nInherited：由 Enterprise / Organization 政策決定。\nN/A：管理流程或治理要求，並非單一開關。\n未確認：引用的官方文件未提供可確認的統一預設值。"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#enterprise-organization-policies",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#enterprise-organization-policies",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "2 Enterprise / Organization Policies",
+    "text": "2 Enterprise / Organization Policies\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nEnterprise Copilot Policies\n依個別 Policy 決定\nEnterprise Controlled\nPolicies\n\n\nP0\nOrganization Copilot Policies\nInherited／依委派政策決定\nSelected Delegation\nOrganization Policies\n\n\nP0\nPolicy Inheritance\nEnterprise 政策優先，衝突處理有例外\nEnterprise Baseline\nPolicy Behavior\n\n\nP0\nFeature Availability\n未配置的 GA 功能由 Default Availability Policy 決定\nApproved Features Only\nDefault Availability\n\n\nP0\nModel Availability\n未配置的 GA 模型由 Default Availability Policy 決定\nApproved Models Only\nModel Availability\n\n\nP0\nPreview Features\n不受 GA Default Availability Policy 控制\nDisabled by Default；試點例外\nDefault Availability\n\n\nP1\nEnterprise Teams\n預設採 Organization-based Model Management\nEnabled if Needed\nModel Availability\n\n\nP1\nCopilot CLI\n依 Feature Policy 決定\nApproved Users Only\nPolicies\n\n\nP1\nCopilot Cloud Agent\n依 Enterprise／Organization／Repository 政策決定\nSelected Repositories\nCloud Agent Guardrails\n\n\n\n\n\n\n\n\n\n註釋\n\n\n\n兩項關鍵預設政策： Default policy for new features and clients 與 Default availability for released models。建議受管制企業對未核准 GA 功能與模型採功能 Disabled everywhere、模型 Disabled，再逐項核准。這是建議值，不是官方出廠預設值。官方說明"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#agents-mcp-extensions",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#agents-mcp-extensions",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "3 Agents / MCP / Extensions",
+    "text": "3 Agents / MCP / Extensions\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nMCP servers in Copilot Policy\nDisabled by default\nEnabled with Approved Servers\nMCP\n\n\nP0\nMCP Allowlist\n省略 allowedMcpServers 時允許所有 Servers，但仍受 Deny Rules 約束\nExplicit Allowlist\nManaged Settings\n\n\nP0\nMCP Denylist\n未確認統一預設清單\nBlock Known Risks\nMCP Allowlist\n\n\nP0\nAgent Tool Permissions\n依 Client／Permission Mode 決定\nLeast Privilege\nManaged Settings\n\n\nP0\nPermission Bypass\n未確認跨 Client 統一預設值\nDisabled\nManaged Settings\n\n\nP1\nCustom Agents\n依功能與政策決定\nApproved Agents Only\nGovernance\n\n\nP1\nAgent Skills\n未確認統一預設值\nReviewed Skills\nGovernance\n\n\nP1\nPlugins / Marketplaces\n依 Plugin Policies 與 Managed Settings 決定\nApproved Sources Only\nManaged Settings\n\n\nP1\nManaged Settings JSON\n需由管理者部署與維護\nCentrally Managed\nManaged Settings\n\n\nP1\nSandbox Policies\n依 Client 與版本決定\nEnabled / Restricted\nManaged Settings\n\n\n\n\n3.1 建議檢查的 Managed Settings Keys\n\n\n\nKey\n建議策略\n\n\n\n\nallowedMcpServers\n明確列出核准的 MCP Servers\n\n\ndeniedMcpServers\n封鎖已知高風險 Servers\n\n\nenabledPlugins\n僅啟用核准 Plugins\n\n\nstrictKnownMarketplaces\n限制 Marketplace 來源\n\n\nBypass Permissions Mode 相關控制\n禁止不受限制的工具核准繞過\n\n\npermissions.ask\n敏感操作要求人工核准\n\n\nsandbox\n設定最低檔案系統、網路及執行限制\n\n\n\n以上是策略，不是可直接貼入的 JSON。請以 Managed Settings Schema 的實際 Key、型別與 Client 支援矩陣建立設定檔。\n\n\n\n\n\n\n警告\n\n\n\nMCP 不只一層： Enterprise MCP Policy 預設 Disabled，但 GitHub 文件亦指出 Repository 層級 Copilot Cloud Agent / Code Review 的 GitHub MCP Server 與 Playwright MCP Server 預設啟用。兩者適用範圍不同，應分別檢查。另需注意 Managed Settings MCP Allowlist 不涵蓋 Repository Custom Agent Profile 內定義的 MCP Servers。MCP Policy · Repository MCP"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#security-privacy-content-governance",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#security-privacy-content-governance",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "4 Security / Privacy / Content Governance",
+    "text": "4 Security / Privacy / Content Governance\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nContent Exclusion\n需設定排除規則；未確認全域預設清單\nExclude Sensitive Content\nConfigure Exclusion\n\n\nP0\nPublic Code Matching\n未確認 Business／Enterprise 統一預設值\nBlock\nOrganization Policies\n\n\nP0\nData Privacy\nN/A；依方案與相關政策\nEnterprise-approved Policy\nGovernance\n\n\nP0\nRepository Access\n依 Agent／Repository 政策決定\nLeast Privilege\nCloud Agent Guardrails\n\n\nP0\nAgent Permissions\n依 Client／Agent 執行環境決定\nRestricted\nManaged Settings\n\n\nP1\nNetwork Restrictions\n依企業網路環境決定\nCorporate Network Policy\nGovernance\n\n\nP1\nAudit Logs\n提供 Audit Log，非單一開關\nRegular Review\nReview Audit Logs\n\n\nP1\nThird-party MCP Security\n依 MCP Policies／Server Configuration 決定\nApproved / Restricted\nMCP Management\n\n\nP1\nCode Review Policies\n依 Repository Rulesets 決定\nRequired Review Controls\nCloud Agent Guardrails\n\n\n\n\n\n\n\n\n\n重要\n\n\n\nContent Exclusion 不等於存取控制。 GitHub 說明它不是檔案系統安全邊界，第三方 MCP Server 也不一定遵守排除規則。應搭配 Repository Permissions、Secrets Management、Agent Permissions 與 Branch Rulesets。官方限制"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#licensing-ai-usage-budget-controls",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#licensing-ai-usage-budget-controls",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "5 Licensing / AI Usage / Budget Controls",
+    "text": "5 Licensing / AI Usage / Budget Controls\n\n\n\n優先級\n設定項目\n官方預設值／行為\n建議值\n官方文件\n\n\n\n\nP0\nCopilot Licensing\n依購買方案決定\nApproved Plan\nBilling\n\n\nP0\nSeat Assignment\n依授權配置決定\nActive Users Only\nCompany Spending\n\n\nP0\nAI Credits Usage\n依實際 Token／模型使用計算\nMonitored\nBilling\n\n\nP0\nAI Credits Paid Usage Policy\nEnabled by default\nEnabled with Spending Limits\nBilling\n\n\nP0\nSpending Limits\n未確認統一預設金額\nConfigured\nBudgets\n\n\nP0\nStop Usage at Limit\n未確認統一預設值\nEnabled\nBudget Setup\n\n\nP0\nPer-user Budgets\n未確認統一預設金額\nConfigured\nBudgets\n\n\nP1\nUsage Reports\n提供報表，非單一開關\nWeekly Review\nCompany Spending\n\n\nP1\nModel Cost\n依模型與 Token Usage 計算\nApproved Model Policy\nBilling\n\n\nP1\nCost Centers\n依企業配置決定\nConfigure if Applicable\nCompany Spending\n\n\nP1\nBilling Alerts\n未確認統一預設值\nEnabled\nCompany Spending\n\n\n\n\n\n\n\n\n\n提示\n\n\n\nGitHub 官方文件指出，Business / Enterprise 的 AI Credits 使用共享額度，超出後可能產生計量費用；AI Credits Paid Usage Policy 預設 Enabled。建議設定 Universal User-level Budget、Enterprise Spending Limit，並啟用 Stop usage when budget limit is reached。計費 · 預算設定"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#管理者最需注意的預設行為",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#管理者最需注意的預設行為",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "6 管理者最需注意的預設行為",
+    "text": "6 管理者最需注意的預設行為\n\n\n\n\n\n\n\n\n項目\n官方行為\n管理建議\n\n\n\n\nMCP Servers in Copilot\nDisabled by default\n經核准後啟用，搭配 Allowlist\n\n\nMCP Allowlist\n省略時不限制 Allowlist，仍受 Denylist 約束\nExplicit Allowlist\n\n\nGA Feature Availability\n由 Default Availability Policy 決定\n未核准功能預設關閉\n\n\nGA Model Availability\n由 Default Availability Policy 決定\n未核准模型預設關閉\n\n\nEnterprise Teams Model Management\n預設 Organization-based\n視需求採用 Enterprise Teams\n\n\nAI Credits Paid Usage\nEnabled by default\n設定預算與費用限制\n\n\nContent Exclusion\n需建立排除規則\n排除敏感內容並搭配權限控制\n\n\nPublic Code Matching\n未確認統一企業預設\n明確設定 Block\n\n\nPermission Bypass\n未確認跨 Client 統一預設\n明確禁止不受限制模式"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#定期稽核清單",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#定期稽核清單",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "7 定期稽核清單",
+    "text": "7 定期稽核清單\n以下頻率為企業治理建議，非 GitHub 官方強制規定。\n\n\n\n#\n設定項目\n建議值\n建議頻率\n\n\n\n\n1\nEnterprise Policies\nEnterprise Controlled\n每月\n\n\n2\nOrganization Delegation\nSelected Delegation\n每月\n\n\n3\nAI Model Availability\nApproved Models Only\n模型更新時\n\n\n4\nPreview Features\nDisabled by Default\n功能更新時\n\n\n5\nMCP Allowlist\nExplicit Allowlist\nMCP 變更時\n\n\n6\nMCP Denylist\nBlock Known Risks\nMCP 變更時\n\n\n7\nAgent Permission Bypass\nDisabled\n每月\n\n\n8\nManaged Settings\nCentrally Managed\n設定變更時\n\n\n9\nContent Exclusion\nExclude Sensitive Content\n每月\n\n\n10\nPublic Code Matching\nBlock\n每季\n\n\n11\nRepository Access\nLeast Privilege\n每月\n\n\n12\nAudit Logs\nRegular Review\n每週\n\n\n13\nCopilot Seat Assignment\nActive Users Only\n每月\n\n\n14\nAI Credits Usage\nMonitored\n每週\n\n\n15\nPer-user Budget\nConfigured\n每月\n\n\n16\nSpending Limits\nConfigured\n每月\n\n\n17\nStop Usage at Limit\nEnabled\n每月"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#結論",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#結論",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "8 結論",
+    "text": "8 結論\n企業治理應同時檢查 Enterprise、Organization、Repository、Client、Managed Settings 與 Billing，而非只比較 Enabled / Disabled。優先確認 MCP、預設功能與模型政策、Agent Permissions、Content Exclusion，以及 AI Credits Paid Usage 和預算控制。"
+  },
+  {
+    "objectID": "posts/updates/2026_12/github-copilot-governance.html#官方參考入口",
+    "href": "posts/updates/2026_12/github-copilot-governance.html#官方參考入口",
+    "title": "GitHub Copilot Enterprise 管理者治理設定檢查清單",
+    "section": "9 官方參考入口",
+    "text": "9 官方參考入口\n\nGitHub Copilot Enterprise Policies\nDefault Availability of Features and Models\nEnterprise Managed Settings Reference\nGovernance Controls\nBilling and Usage\nBudgets"
   }
 ]
