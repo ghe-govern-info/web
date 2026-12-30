@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-dc025ea0a8c7a59c5f6b5148257868c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-4533f0fe5d6627bc86175b22f0bb5ed5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-dc025ea0a8c7a59c5f6b5148257868c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-407c413bd0a3f8371ff2cefeebb2aa62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-534d859e87652fd348acaabaae330bf8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-407c413bd0a3f8371ff2cefeebb2aa62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -381,14 +381,24 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="enterprise-organization-policies" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="enterprise-organization-policies"><span class="header-section-number">3</span> Enterprise / Organization Policies</h2>
+<!-- Separator lengths set the column percentages. tbl-colwidths keeps those widths
+     for linked tables in HTML; table-responsive keeps any overflow inside the table. -->
+<div class="table-responsive" data-tbl-colwidths="true">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 18%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>優先級</th>
 <th>設定項目</th>
 <th>預設值/行為</th>
 <th>建議值</th>
-<th style="text-align: left;">官方文件</th>
+<th style="text-align: left;"><span class="text-nowrap">官方文件</span></th>
 </tr>
 </thead>
 <tbody>
@@ -411,7 +421,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Policy Inheritance</td>
 <td><strong>官方行為</strong>：企業強制政策優先。同企業多組織授權通常採較寬鬆政策，跨企業通常採較嚴格政策</td>
 <td>Enterprise Baseline</td>
-<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/enterprise/policies">Policies</a>、<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts">例外</a></td>
+<td style="text-align: left;"><a href="https://docs.github.com/en/copilot/concepts/enterprise/policies">Policies</a>、<br><a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/policy-conflicts">例外</a></td>
 </tr>
 <tr class="even">
 <td>P0</td>
@@ -457,6 +467,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -471,7 +482,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>功能</strong>：<code>Default policy for new features and clients</code> 在 <a href="https://github.blog/changelog/2026-10-22-global-default-for-copilot-features-generally-available/">2026 年 10 月推出時</a>，對既有且符合條件的未配置功能套用一次。日後修改預設政策不會覆寫已設定的功能。CLI 與 VS Code 的 <code>Store local sessions in the Cloud</code> 等<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#what-counts-as-a-feature">例外政策</a>不適用。</li>
 <li><strong>模型</strong>：<code>Default availability for released models</code> 變更時，標為 <code>Delegate to Default Policy</code> 的模型會動態跟隨。Pre-GA、開放權重及不受 GitHub 資料保留協議涵蓋的模型等<a href="https://docs.github.com/en/copilot/concepts/enterprise/default-availability#which-models-follow-the-policy">例外模型</a>預設停用。</li>
 <li><strong>直接授權</strong>：企業直接指派授權的使用者不適用組織委派，改由 <a href="https://docs.github.com/en/copilot/concepts/enterprise/policies#how-do-policies-work">Policies for enterprise-assigned users</a> 決定委派政策的預設值。</li>
-<li><strong>企業建議</strong>：若需先核准再開放，可將功能預設政策設為 <code>Disabled everywhere</code>、模型預設政策設為 <code>Disabled</code>，再逐項檢查既有設定。</li>
+<li><strong>企業建議</strong>：若需先核准再開放，可將功能預設政策設為 <code>Disabled everywhere</code>、模型預設政策設為 <code>Disabled</code>，再逐項檢查/調整既有設定。</li>
 </ul>
 </div>
 </div>
@@ -479,16 +490,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="agents-mcp-extensions" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="agents-mcp-extensions"><span class="header-section-number">4</span> Agents / MCP / Extensions</h2>
-<!-- Column widths come from the separator dashes (9/18/35/22/16 = 100). HTML ignores them for tables containing links
-     (Quarto's tbl-colwidths: auto), so the wrapper div applies them to the HTML page as well. -->
-<div data-tbl-colwidths="true">
+<div class="table-responsive" data-tbl-colwidths="true">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 9%">
+<col style="width: 21%">
+<col style="width: 32%">
 <col style="width: 18%">
-<col style="width: 35%">
-<col style="width: 22%">
-<col style="width: 16%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -496,7 +505,7 @@ ul.task-list li input[type="checkbox"] {
 <th>設定項目</th>
 <th>預設值/行為</th>
 <th>建議值</th>
-<th style="text-align: left;">官方文件</th>
+<th style="text-align: left;"><span class="text-nowrap">官方文件</span></th>
 </tr>
 </thead>
 <tbody>
@@ -583,10 +592,11 @@ ul.task-list li input[type="checkbox"] {
 <p>上述 P1 項目指既有清單的維護。若需用 Denylist 排除 Allowlist 涵蓋的高風險 Server，或新增的 Custom Agent／Skill 可執行命令或存取敏感資料，應在 GitHub Copilot 開放給使用者前按 <strong>P0</strong> 原則審查確認。</p>
 <section id="建議檢查的-managed-settings-keys" class="level3" data-number="4.1">
 <h3 data-number="4.1" class="anchored" data-anchor-id="建議檢查的-managed-settings-keys"><span class="header-section-number">4.1</span> 建議檢查的 Managed Settings Keys</h3>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 40%">
-<col style="width: 60%">
+<col style="width: 34%">
+<col style="width: 66%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -629,6 +639,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>以上是<strong>策略</strong>，不是可直接貼入的 JSON。請依 <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings">Managed Settings Schema</a> 的 Key、型別與 Client 支援矩陣建立設定檔。</p>
 <p>Permission 的 <strong>逐次核准不一定是人工核准。</strong> <a href="https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands#how-assisted-permissions-works">輔助核准文件</a>指出，Copilot CLI 中符合條件的命令、檔案讀寫與 URL 請求，即使符合企業 <code>ask</code> 規則，也可能由模型核准。若要求真人確認，應另行限制<a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings#disableassistedpermissionsmode">輔助核准</a>並驗證實際提示。<code>permissions.ask</code> 不適用於在 GitHub Actions 執行的雲端工作階段；<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository MCP 工具</a>也可能由 Agent 自主呼叫。</p>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -641,11 +652,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong>先查政策，再查設定</strong>：<a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP 政策</a>的預設停用不代表目前仍停用。<a href="https://github.blog/changelog/2026-10-22-global-default-for-copilot-features-generally-available/">GA 功能政策</a>也涵蓋未配置的 MCP 政策。<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository 層級</a>為 Cloud Agent 與 Code Review 預設配置 GitHub 和 Playwright MCP Servers，仍須確認<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#prerequisites">執行前提</a>。</li>
-<li><strong>確認清單適用範圍</strong>：兩份清單適用於支援的 Client 與 Cloud Sandbox 中的使用者及 Repository 設定，不涵蓋 <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-mcp-servers-and-web-access">GitHub Actions 工作階段</a>或 <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#about-allowlists">Repository Custom Agent Profile 內定義的 MCP Servers</a>，需另行審查。</li>
-<li><strong>核對<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#evaluation-rules">評估順序</a></strong>：內建預設 Servers 優先允許；其餘適用的 Servers 先比對 Denylist，再比對 Allowlist。任一層封鎖即拒絕，且必須符合每一層已設定的 Allowlist。</li>
-</ul>
+<p><strong>先查政策，再查設定</strong>：<a href="https://docs.github.com/en/copilot/concepts/customizations/mcp">MCP 政策</a>的預設停用不代表目前仍停用。<a href="https://github.blog/changelog/2026-10-22-global-default-for-copilot-features-generally-available/">GA 功能政策</a>也涵蓋未配置的 MCP 政策。<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers">Repository 層級</a>為 Cloud Agent 與 Code Review 預設配置 GitHub 和 Playwright MCP Servers，仍須確認<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#prerequisites">執行前提</a>。</p>
+<p><strong>確認清單適用範圍</strong>：兩份清單適用於支援的 Client 與 Cloud Sandbox 中的使用者及 Repository 設定，不涵蓋 <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#configuring-mcp-servers-and-web-access">GitHub Actions 工作階段</a>或 <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#about-allowlists">Repository Custom Agent Profile 內定義的 MCP Servers</a>，需另行審查。</p>
+<p><strong>核對<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist#evaluation-rules">評估順序</a></strong>：內建預設 Servers 優先允許；其餘適用的 Servers 先比對 Denylist，再比對 Allowlist。任一層封鎖即拒絕，且必須符合每一層已設定的 Allowlist。</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -664,18 +673,27 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </div>
 </div>
+<div style="page-break-after: always;"></div>
 </section>
 </section>
 <section id="security-privacy-content-governance" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="security-privacy-content-governance"><span class="header-section-number">5</span> Security / Privacy / Content Governance</h2>
+<div class="table-responsive" data-tbl-colwidths="true">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 22%">
+<col style="width: 32%">
+<col style="width: 17%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: center;">優先級</th>
 <th>設定項目</th>
 <th>預設值/行為</th>
 <th>建議值</th>
-<th style="text-align: left;">官方文件</th>
+<th style="text-align: left;"><span class="text-nowrap">官方文件</span></th>
 </tr>
 </thead>
 <tbody>
@@ -738,12 +756,13 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: center;">P1</td>
 <td>Audit Logs</td>
-<td><strong>官方行為</strong>：記錄政策、授權異動與 GitHub 網站上的 Agent 活動，不含本機 Client 的工作階段資料與提示詞</td>
+<td><strong>官方行為</strong>：記錄政策、授權異動與 GitHub 網站上的 Agent 活動，不含本機 Client 工作階段資料與提示詞</td>
 <td>Regular Review</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs">Audit Logs</a></td>
 </tr>
 </tbody>
 </table>
+</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -754,22 +773,30 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Repository 納入範圍不等於授權。</strong> 預設納入全部 Repository，不代表單次工作階段可以讀寫全部內容。使用者須有 Copilot 存取權及目標 Repository 的寫入權限，才能<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories">委派工作</a>。</p>
-<p><strong>Content Exclusion 不等於存取控制。</strong> 它不是檔案系統安全邊界，第三方 MCP Server 也不一定遵守排除規則。應搭配 Repository Permissions、Secrets Management、Agent 工具與執行環境權限及 Branch Rulesets。<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion">官方限制</a></p>
-<p><strong>自動請求審查不等於核准。</strong> <a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-code-review">Rulesets</a> 可自動請求 Copilot 審查；是否允許 Copilot 給予 <code>Approve</code> 及合併所需的核准條件，須<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review#request-a-review-from-copilot">分開確認</a>。</p>
+<p><strong>Repository 納入範圍不等於授權</strong>：預設納入全部 Repository，不代表單次工作階段可以讀寫全部內容。使用者須有 Copilot 存取權及目標 Repository 的寫入權限，才能<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories">委派工作</a>。</p>
+<p><strong>Content Exclusion 不等於存取控制</strong>：它不是檔案系統安全邊界，第三方 MCP Server 也不一定遵守排除規則。應搭配 Repository Permissions、Secrets Management、Agent 工具與執行環境權限及 Branch Rulesets。<a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion">官方限制</a></p>
+<p><strong>自動請求審查不等於核准</strong>：<a href="https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-code-review">Rulesets</a> 可自動請求 Copilot 審查；是否允許 Copilot 給予 <code>Approve</code> 及合併程式碼所需核准條件，須<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review#request-a-review-from-copilot">分開確認</a>。</p>
 </div>
 </div>
 </section>
 <section id="licensing-ai-usage-budget-controls" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="licensing-ai-usage-budget-controls"><span class="header-section-number">6</span> Licensing / AI Usage / Budget Controls</h2>
+<div class="table-responsive" data-tbl-colwidths="true">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 18%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: center;">優先級</th>
 <th>設定項目</th>
 <th>預設值/行為</th>
 <th>建議值</th>
-<th style="text-align: left;">官方文件</th>
+<th style="text-align: left;"><span class="text-nowrap">官方文件</span></th>
 </tr>
 </thead>
 <tbody>
@@ -839,7 +866,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: center;">P1</td>
 <td>Billing Alerts</td>
-<td><strong>條件式預設</strong>：啟用預算警示後，達 75%、90%、100% 時預設通知帳戶擁有者與帳務管理員。警示開關的統一初始值未確認</td>
+<td><strong>條件式預設</strong>：啟用預算警示後，達 75%、90%、100% 時預設通知帳戶擁有者與帳務管理員。警示開關無預設值</td>
 <td>Enabled</td>
 <td style="text-align: left;"><a href="https://docs.github.com/en/billing/concepts/budgets-and-alerts#budget-alerts">預算警示</a></td>
 </tr>
@@ -852,6 +879,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -862,11 +890,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong>個人用量</strong>：每席貢獻的共享額度不是個人預算。建議設定 Universal User-level Budget，限制每人用量（含共享額度）。未確認統一預設金額；<strong>未設定不等於 USD 0</strong>，後者會立即阻止消耗 AI Credits 的功能。</li>
-<li><strong>額外費用</strong>：AI Credits Paid Usage Policy 預設啟用。建議設定 Enterprise Spending Limit，並啟用 <code>Stop usage when budget limit is reached</code>，否則達限仍可能繼續計費。</li>
-<li><strong>通知</strong>：<a href="https://docs.github.com/en/billing/concepts/budgets-and-alerts#budget-alerts">預算警示</a>以設定的金額為準，並非共享額度耗用通知，也不會取代達限停止。個人預算並非所有情境都支援警示，應同時監控成本中心或企業用量。</li>
-</ul>
+<p><strong>個人用量</strong>：每席貢獻的共享額度不是個人預算。建議設定 Universal User-level Budget，限制每人用量（含共享額度）。未確認統一預設金額；<strong>未設定不等於 USD 0</strong>，後者會立即阻止消耗 AI Credits 的功能。</p>
+<p><strong>額外費用</strong>：AI Credits Paid Usage Policy 預設啟用。建議設定 Enterprise Spending Limit，並啟用 <code>Stop usage when budget limit is reached</code>，否則達限仍可能繼續計費。</p>
+<p><strong>通知</strong>：<a href="https://docs.github.com/en/billing/concepts/budgets-and-alerts#budget-alerts">預算警示</a>以設定的金額為準，並非共享額度耗用通知，也不會取代達限停止。個人預算並非所有情境都支援警示，應同時監控成本中心或企業用量。</p>
 <p><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing">計費</a> | <a href="https://docs.github.com/en/copilot/tutorials/budgets/getting-started-with-budget-controls">預算設定</a></p>
 </div>
 </div>
@@ -874,11 +900,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="管理者最需注意的預設行為" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="管理者最需注意的預設行為"><span class="header-section-number">7</span> 管理者最需注意的預設行為</h2>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 48%">
-<col style="width: 25%">
+<col style="width: 24%">
+<col style="width: 44%">
+<col style="width: 32%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -940,7 +967,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Public Code Matching</td>
-<td><strong>未確認</strong>：組織授權者繼承組織或企業政策，未確認統一初始值</td>
+<td><strong>未確認</strong>：組織授權者繼承組織或企業政策，無統一預設值</td>
 <td>明確設定 <code>Block</code></td>
 </tr>
 <tr class="even">
@@ -955,7 +982,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>AI Credits Paid Usage Policy</td>
-<td><strong>官方預設</strong>：<code>Enabled</code>，共享額度用盡後可能額外計費</td>
+<td><strong>官方預設</strong>：<code>Enabled</code>，共享額度用盡後能額外計費</td>
 <td>設定個人預算與費用上限</td>
 </tr>
 <tr class="odd">
@@ -965,23 +992,25 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="定期稽核清單" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="定期稽核清單"><span class="header-section-number">8</span> 定期稽核清單</h2>
 <p>以下按正文順序列出各項稽核重點。頻率為<strong>企業治理建議</strong>，非 GitHub 官方強制規定。P0 項目（含升為 P0 的項目）須在啟用前確認，再依下表複查。未採用的 P2 選用機制可略過，擬採用時再評估。</p>
+<div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 3%">
-<col style="width: 29%">
-<col style="width: 29%">
-<col style="width: 38%">
+<col style="width: 6%">
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 30%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>#</th>
 <th>設定項目</th>
 <th>稽核重點</th>
-<th style="text-align: left;">建議頻率</th>
+<th style="text-align: left;"><span class="text-nowrap">建議頻率</span></th>
 </tr>
 </thead>
 <tbody>
@@ -1227,6 +1256,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="結論" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="結論"><span class="header-section-number">9</span> 結論</h2>
